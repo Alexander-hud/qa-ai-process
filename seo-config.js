@@ -12,7 +12,7 @@ window.SITE_SEO = {
   /** ID Google Analytics 4, вида G-XXXXXXXX */
   googleAnalyticsId: "G-5DRWKEKJS3",
   /** Код подтверждения Яндекс.Вебмастера */
-  yandexVerification: "",
+  yandexVerification: "820f2551bfbd5346",
   /** Код подтверждения Google Search Console */
   googleVerification: "",
 };
