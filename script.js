@@ -72,12 +72,56 @@ function initGlowParallax() {
 let openedPlanId = "";
 
 /**
+ * Официальный курс ЦБ РФ на 16.12.2026: сколько рублей стоит 1 доллар.
+ */
+function getUsdRubRate() {
+  return 83.3603;
+}
+
+/**
+ * Переводит сумму в рублях в доллары и округляет вверх до целого доллара.
+ */
+function rubToUsdCeil(rub) {
+  const amount = Number(rub);
+  if (!amount || amount < 0) {
+    return 0;
+  }
+  return Math.ceil(amount / getUsdRubRate());
+}
+
+/**
+ * Форматирует цену: рубли на русском, доллары на английском.
+ */
+function formatMoney(rub) {
+  const amount = Number(rub);
+  if (getSiteLang() === "en") {
+    return "$" + rubToUsdCeil(amount).toLocaleString("en-US");
+  }
+  return amount.toLocaleString("ru-RU") + " ₽";
+}
+
+/**
+ * Подставляет {{money:рубли}} уже отформатированной ценой текущего языка.
+ */
+function applyMoneyTokens(text) {
+  return String(text).replace(/\{\{money:(\d+)\}\}/g, (_, rub) => formatMoney(rub));
+}
+
+/**
  * Возвращает описание тарифов для модального окна на текущем языке.
  */
 function getPlanCatalog() {
   const lang = getSiteLang();
-  const plans = window.SITE_PLANS || {};
-  return plans[lang] || plans.ru || {};
+  const plans = (window.SITE_PLANS && window.SITE_PLANS[lang]) || window.SITE_PLANS.ru || {};
+  const period = lang === "en" ? " / month" : " / мес";
+  const catalog = {};
+  Object.keys(plans).forEach((id) => {
+    const plan = plans[id];
+    catalog[id] = Object.assign({}, plan, {
+      price: formatMoney(plan.rub) + period,
+    });
+  });
+  return catalog;
 }
 
 /**
@@ -319,9 +363,8 @@ function translate(key) {
 function readLocaleFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const lang = params.get("lang") || localStorage.getItem("site-lang") || "ru";
-  const market = params.get("market") || localStorage.getItem("site-market") || "rf";
   window.__siteLang = lang === "en" ? "en" : "ru";
-  window.__siteMarket = market === "intl" ? "intl" : "rf";
+  window.__siteMarket = "rf";
 }
 
 /**
@@ -330,10 +373,9 @@ function readLocaleFromUrl() {
 function writeLocaleToUrl() {
   const url = new URL(window.location.href);
   url.searchParams.set("lang", getSiteLang());
-  url.searchParams.set("market", getSiteMarket());
+  url.searchParams.delete("market");
   window.history.replaceState({}, "", url);
   localStorage.setItem("site-lang", getSiteLang());
-  localStorage.setItem("site-market", getSiteMarket());
 }
 
 /**
@@ -352,16 +394,19 @@ function applyPageCopy() {
   }
 
   document.querySelectorAll("[data-i18n]").forEach((node) => {
-    const value = translate(node.getAttribute("data-i18n"));
+    const value = applyMoneyTokens(translate(node.getAttribute("data-i18n")));
     if (value) {
       node.textContent = value;
     }
   });
   document.querySelectorAll("[data-i18n-html]").forEach((node) => {
-    const value = translate(node.getAttribute("data-i18n-html"));
+    const value = applyMoneyTokens(translate(node.getAttribute("data-i18n-html")));
     if (value) {
       node.innerHTML = value;
     }
+  });
+  document.querySelectorAll("[data-price-rub]").forEach((node) => {
+    node.textContent = formatMoney(node.getAttribute("data-price-rub"));
   });
   document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
     const spec = node.getAttribute("data-i18n-attr") || "";
@@ -394,7 +439,7 @@ function applyPageCopy() {
 }
 
 /**
- * Вешает переключатели языка и рынка в шапке.
+ * Вешает переключатель языка в шапке.
  */
 function initLocaleSwitchers() {
   readLocaleFromUrl();
@@ -403,13 +448,6 @@ function initLocaleSwitchers() {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => {
       window.__siteLang = button.getAttribute("data-lang") === "en" ? "en" : "ru";
-      writeLocaleToUrl();
-      applyPageCopy();
-    });
-  });
-  document.querySelectorAll("[data-market]").forEach((button) => {
-    button.addEventListener("click", () => {
-      window.__siteMarket = button.getAttribute("data-market") === "intl" ? "intl" : "rf";
       writeLocaleToUrl();
       applyPageCopy();
     });

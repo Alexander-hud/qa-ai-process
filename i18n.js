@@ -126,7 +126,7 @@ window.SITE_COPY = {
     "faq.1.q": "Чем это лучше найма штатного QA Lead?",
     "faq.1.a": "Готовая система сразу: стратегия, фреймворк, CI, ИИ-инструмент, мониторинг и обновление автотестов — без месяцев поиска, онбординга и раздувания ФОТ.",
     "faq.2.q": "С чего начать сотрудничество?",
-    "faq.2.a": "Со старта Audit за 200 000 ₽: оценка зрелости QA, узкие места регресса и roadmap. Дальше — Build или System.",
+    "faq.2.a": "Со старта Audit за {{money:200000}}: оценка зрелости QA, узкие места регресса и roadmap. Дальше — Build или System.",
     "faq.4.q": "Как связаться?",
     "faq.4.a": "Telegram <a href=\"https://t.me/moganis\" target=\"_blank\" rel=\"noopener\">@moganis</a>, телефон <a href=\"tel:+79535982808\">+7 953 598 28 08</a>, почта <a href=\"mailto:krsk.1994@mail.ru\">krsk.1994@mail.ru</a>.",
     "cta.title": "Следующий шаг",
@@ -258,7 +258,7 @@ window.SITE_COPY = {
     "faq.1.q": "Why is this better than hiring an in-house QA Lead?",
     "faq.1.a": "You get the system immediately: strategy, framework, CI, an AI tool, monitoring and autotest updates — without months of hiring, onboarding and a growing payroll.",
     "faq.2.q": "Where do we start?",
-    "faq.2.a": "With a one-off Audit for 200,000 ₽: QA maturity, regression bottlenecks and a roadmap. Then Build or System.",
+    "faq.2.a": "With a one-off Audit for {{money:200000}}: QA maturity, regression bottlenecks and a roadmap. Then Build or System.",
     "faq.4.q": "How do we get in touch?",
     "faq.4.a": "Telegram <a href=\"https://t.me/moganis\" target=\"_blank\" rel=\"noopener\">@moganis</a>, phone <a href=\"tel:+79535982808\">+7 953 598 28 08</a>, email <a href=\"mailto:krsk.1994@mail.ru\">krsk.1994@mail.ru</a>.",
     "cta.title": "Next step",
@@ -276,14 +276,14 @@ window.SITE_MARKET = {
       "hero.eyebrow": "QA AI аутсорс",
       "faq.3.q": "Какой стек и формат работы?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, CI quality-gate, ИИ-инструмент, мониторинг прогонов и регулярное обновление автотестов. Формат — remote по России, связь в Telegram.",
-      "pricing.note": "Старт: Audit 200 000 ₽ разово. Договор с самозанятым / ИП в России.",
+      "pricing.note": "Старт: Audit {{money:200000}} разово. Договор с самозанятым / ИП в России.",
       "footer.legal": "QA AI Process · Самозанятый / ИП · Россия, remote",
     },
     en: {
       "hero.eyebrow": "QA AI outsourcing",
       "faq.3.q": "What is the stack and the way of working?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, a CI quality gate, an AI tool, run monitoring and regular autotest updates. Remote across Russia, contact on Telegram.",
-      "pricing.note": "Start: Audit 200,000 ₽ one-off. Contract with a sole proprietor in Russia.",
+      "pricing.note": "Start: Audit {{money:200000}} one-off. Contract with a sole proprietor in Russia.",
       "footer.legal": "QA AI Process · Sole proprietor · Russia, remote",
     },
   },
@@ -310,7 +310,7 @@ window.SITE_PLANS = {
   ru: {
     automation: {
       title: "Automation",
-      price: "320 000 ₽ / мес",
+      rub: 320000,
       lead: "Каркас автоматизации, мониторинг прогонов и регулярное обновление автотестов в вашем CI.",
       items: [
         "Обезличенный каркас Python · Pytest · Playwright со слоями",
@@ -324,7 +324,7 @@ window.SITE_PLANS = {
     },
     system: {
       title: "QA System",
-      price: "400 000 ₽ / мес",
+      rub: 400000,
       lead: "Полный контур: система качества, ИИ-инструмент, мониторинг и обновление автотестов.",
       items: [
         "Всё из Automation",
@@ -340,7 +340,7 @@ window.SITE_PLANS = {
     },
     build: {
       title: "Build",
-      price: "450 000 ₽ / мес",
+      rub: 450000,
       lead: "Усиленная стройка на 1–3 месяца: фреймворк, ИИ-инструмент, мониторинг и первые автотесты.",
       items: [
         "Всё из QA System в ускоренном режиме",
@@ -357,7 +357,7 @@ window.SITE_PLANS = {
   en: {
     automation: {
       title: "Automation",
-      price: "320,000 ₽ / month",
+      rub: 320000,
       lead: "An automation skeleton, run monitoring and regular autotest updates in your CI.",
       items: [
         "A clean-room Python · Pytest · Playwright skeleton with layers",
@@ -371,7 +371,7 @@ window.SITE_PLANS = {
     },
     system: {
       title: "QA System",
-      price: "400,000 ₽ / month",
+      rub: 400000,
       lead: "The full contour: quality system, AI tool, monitoring and autotest updates.",
       items: [
         "Everything in Automation",
@@ -387,7 +387,7 @@ window.SITE_PLANS = {
     },
     build: {
       title: "Build",
-      price: "450,000 ₽ / month",
+      rub: 450000,
       lead: "A faster 1–3 month build: framework, AI tool, monitoring and the first autotests.",
       items: [
         "Everything in QA System, at a faster pace",
