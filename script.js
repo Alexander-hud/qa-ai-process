@@ -68,55 +68,16 @@ function initGlowParallax() {
   );
 }
 
+/** Открытый тариф, чтобы перерисовать модалку при смене языка. */
+let openedPlanId = "";
+
 /**
- * Возвращает описание тарифов для модального окна.
+ * Возвращает описание тарифов для модального окна на текущем языке.
  */
 function getPlanCatalog() {
-  return {
-    automation: {
-      title: "Automation",
-      price: "320 000 ₽ / мес",
-      lead: "Каркас автоматизации и рабочий набор тестов в вашем CI.",
-      items: [
-        "Обезличенный каркас Python · Pytest · Playwright со слоями",
-        "Подключение к вашему GitLab/GitHub CI",
-        "Smoke / приоритетные API и UI автотесты",
-        "Allure-отчёты и базовые алерты по прогонам",
-        "Поддержка и актуализация набора под изменения продукта",
-        "Документация структуры фреймворка для вашей команды",
-      ],
-    },
-    system: {
-      title: "QA System",
-      price: "400 000 ₽ / мес",
-      lead: "Полный контур сопровождения системы качества и оптимизации бюджета QA.",
-      items: [
-        "Всё из Automation",
-        "Стратегия тестирования и приоритезация покрытия",
-        "Оркестратор AI с реальным опытом тестировщиков (роли, гейты, стандарты)",
-        "CI-ревьюер MR / quality-gate без LLM в пайплайне",
-        "Discovery стенда и API, честная матрица покрытия",
-        "Кейсы, чек-листы, ревью документации по согласованному объёму",
-        "Lead-процесс ревью и онбординга вашей команды",
-        "Релизная поддержка авторегресса и разбор нестабильностей",
-        "Фокус на снижении стоимости ручного регресса и бюджета QA",
-      ],
-    },
-    build: {
-      title: "Build",
-      price: "450 000 ₽ / мес",
-      lead: "Усиленная стройка системы на 1–3 месяца: быстрее поднять контур «под ключ».",
-      items: [
-        "Всё из QA System в ускоренном режиме",
-        "Аудит текущего состояния и roadmap внедрения",
-        "Подъём фреймворка, CI, Allure и первых критичных сценариев",
-        "Внедрение оркестратора и правил работы с AI на проекте",
-        "Настройка CI-ревьюера и стандарта слоёв тестов",
-        "Передача практики команде: как писать и принимать автотесты",
-        "Целевые KPI пилота: покрытие критичного пути, прогон в CI, отчётность",
-      ],
-    },
-  };
+  const lang = getSiteLang();
+  const plans = window.SITE_PLANS || {};
+  return plans[lang] || plans.ru || {};
 }
 
 /**
@@ -142,6 +103,7 @@ function openPlanModal(planId) {
     list.appendChild(li);
   });
 
+  openedPlanId = planId;
   modal.hidden = false;
   document.body.classList.add("modal-open");
 }
@@ -154,6 +116,7 @@ function closePlanModal() {
   if (!modal) {
     return;
   }
+  openedPlanId = "";
   modal.hidden = true;
   document.body.classList.remove("modal-open");
 }
@@ -316,9 +279,148 @@ function initCtaTracking() {
 }
 
 /**
+ * Возвращает выбранный язык: ru или en.
+ */
+function getSiteLang() {
+  return window.__siteLang === "en" ? "en" : "ru";
+}
+
+/**
+ * Возвращает выбранный рынок: rf (Россия) или intl (СНГ и Европа).
+ */
+function getSiteMarket() {
+  return window.__siteMarket === "intl" ? "intl" : "rf";
+}
+
+/**
+ * Возвращает строку интерфейса с учётом языка и рынка.
+ */
+function translate(key) {
+  const lang = getSiteLang();
+  const market = getSiteMarket();
+  const common = (window.SITE_COPY && window.SITE_COPY[lang]) || {};
+  const override =
+    (window.SITE_MARKET &&
+      window.SITE_MARKET[market] &&
+      window.SITE_MARKET[market][lang]) ||
+    {};
+  if (Object.prototype.hasOwnProperty.call(override, key)) {
+    return override[key];
+  }
+  if (Object.prototype.hasOwnProperty.call(common, key)) {
+    return common[key];
+  }
+  return "";
+}
+
+/**
+ * Читает язык и рынок из адреса, затем из сохранённого выбора.
+ */
+function readLocaleFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const lang = params.get("lang") || localStorage.getItem("site-lang") || "ru";
+  const market = params.get("market") || localStorage.getItem("site-market") || "rf";
+  window.__siteLang = lang === "en" ? "en" : "ru";
+  window.__siteMarket = market === "intl" ? "intl" : "rf";
+}
+
+/**
+ * Сохраняет язык и рынок в адресе, чтобы версией можно было поделиться.
+ */
+function writeLocaleToUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.set("lang", getSiteLang());
+  url.searchParams.set("market", getSiteMarket());
+  window.history.replaceState({}, "", url);
+  localStorage.setItem("site-lang", getSiteLang());
+  localStorage.setItem("site-market", getSiteMarket());
+}
+
+/**
+ * Подставляет тексты страницы под текущий язык и рынок.
+ */
+function applyPageCopy() {
+  document.documentElement.lang = getSiteLang() === "en" ? "en" : "ru";
+  const title = translate("meta.title");
+  const description = translate("meta.description");
+  if (title) {
+    document.title = title;
+  }
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc && description) {
+    desc.setAttribute("content", description);
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const value = translate(node.getAttribute("data-i18n"));
+    if (value) {
+      node.textContent = value;
+    }
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+    const value = translate(node.getAttribute("data-i18n-html"));
+    if (value) {
+      node.innerHTML = value;
+    }
+  });
+  document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
+    const spec = node.getAttribute("data-i18n-attr") || "";
+    const splitAt = spec.indexOf(":");
+    if (splitAt < 1) {
+      return;
+    }
+    const attr = spec.slice(0, splitAt);
+    const key = spec.slice(splitAt + 1);
+    const value = translate(key);
+    if (value) {
+      node.setAttribute(attr, value);
+    }
+  });
+
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    const active = button.getAttribute("data-lang") === getSiteLang();
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  document.querySelectorAll("[data-market]").forEach((button) => {
+    const active = button.getAttribute("data-market") === getSiteMarket();
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+
+  if (openedPlanId) {
+    openPlanModal(openedPlanId);
+  }
+}
+
+/**
+ * Вешает переключатели языка и рынка в шапке.
+ */
+function initLocaleSwitchers() {
+  readLocaleFromUrl();
+  applyPageCopy();
+
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.addEventListener("click", () => {
+      window.__siteLang = button.getAttribute("data-lang") === "en" ? "en" : "ru";
+      writeLocaleToUrl();
+      applyPageCopy();
+    });
+  });
+  document.querySelectorAll("[data-market]").forEach((button) => {
+    button.addEventListener("click", () => {
+      window.__siteMarket = button.getAttribute("data-market") === "intl" ? "intl" : "rf";
+      writeLocaleToUrl();
+      applyPageCopy();
+    });
+  });
+}
+
+/**
  * Точка входа: навешивает все эффекты страницы после загрузки DOM.
  */
 function bootWebsiteEffects() {
+  initLocaleSwitchers();
   applyWebmasterVerification();
   initYandexMetrika();
   initGoogleAnalytics();

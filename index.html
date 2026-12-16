@@ -225,74 +225,86 @@
   <header class="top reveal">
     <div class="top-inner">
       <a class="brand" href="#top">QA AI Process</a>
-      <nav>
-        <a href="#budget">Бюджет</a>
-        <a href="#offer">Оффер</a>
-        <a href="#pricing">Тарифы</a>
-        <a href="#proof">Результат</a>
-        <a href="#faq">FAQ</a>
-        <a class="btn btn-sm" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_nav">@moganis</a>
-      </nav>
+      <div class="top-tools">
+        <div class="locale-bar">
+          <div class="switch" role="group" aria-label="Market">
+            <button type="button" data-market="rf" data-i18n="market.rf">Россия</button>
+            <button type="button" data-market="intl" data-i18n="market.intl">СНГ и Европа</button>
+          </div>
+          <div class="switch" role="group" aria-label="Language">
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+        <nav>
+          <a href="#budget" data-i18n="nav.budget">Бюджет</a>
+          <a href="#offer" data-i18n="nav.offer">Оффер</a>
+          <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
+          <a href="#proof" data-i18n="nav.proof">Результат</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a class="btn btn-sm" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_nav">@moganis</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow reveal">QA AI аутсорс · процесс, не часы</p>
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">QA AI аутсорс · Россия · процесс, не часы</p>
       <h1 class="brand-hero reveal">QA AI Process</h1>
-      <p class="lead reveal">Система качества для продукта: фреймворк, CI, AI-оркестратор и измеримое покрытие — вместо найма Lead и месяцев хаоса.</p>
+      <p class="lead reveal" data-i18n="hero.lead">Система качества для продукта: фреймворк, CI, внедрение ИИ-инструмента, мониторинг прогонов и регулярное обновление автотестов — вместо найма Lead и месяцев хаоса.</p>
       <div class="cta reveal">
-        <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_hero">Запросить Audit в Telegram</a>
-        <a class="btn btn-ghost" href="#pricing">Смотреть тарифы</a>
+        <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_hero" data-i18n="hero.cta">Запросить Audit в Telegram</a>
+        <a class="btn btn-ghost" href="#pricing" data-i18n="hero.tariffs">Смотреть тарифы</a>
       </div>
     </section>
 
     <section id="budget" class="block reveal">
-      <h2>Оптимизация бюджета на QA</h2>
-      <p class="proof-intro">Главное преимущество: не раздувать штат, а снизить стоимость качества через автоматизацию, AI-процесс и понятную систему.</p>
+      <h2 data-i18n="budget.title">Оптимизация бюджета на QA</h2>
+      <p class="proof-intro" data-i18n="budget.intro">Главное преимущество: не раздувать штат, а снизить стоимость качества через автоматизацию, AI-процесс и понятную систему.</p>
       <div class="budget-grid">
         <article class="budget-card reveal-child">
-          <p class="budget-label">Вместо</p>
-          <h3>Штатный Lead + автоматизатор + инфра</h3>
-          <p>Поиск, онбординг, налоги, месяцы без результата и ручной регресс, который дорожает с каждым релизом.</p>
+          <p class="budget-label" data-i18n="b.instead.label">Вместо</p>
+          <h3 data-i18n="b.instead.title">Штатный Lead + автоматизатор + инфра</h3>
+          <p data-i18n="b.instead.text">Поиск, онбординг, налоги, месяцы без результата и ручной регресс, который дорожает с каждым релизом.</p>
         </article>
         <article class="budget-card budget-card-accent reveal-child">
-          <p class="budget-label">Получаете</p>
-          <h3>QA AI Process как функция</h3>
-          <p>Стратегия, каркас, CI, покрытие и оркестратор уже с боевым опытом — быстрее выход на экономию часов регресса.</p>
+          <p class="budget-label" data-i18n="b.get.label">Получаете</p>
+          <h3 data-i18n="b.get.title">QA AI Process как функция</h3>
+          <p data-i18n="b.get.text">Стратегия, каркас, CI, покрытие, ИИ-инструмент и мониторинг уже с боевым опытом — быстрее выход на экономию часов регресса.</p>
         </article>
         <article class="budget-card reveal-child">
-          <p class="budget-label">Эффект</p>
-          <h3>~6 млн ₽/год на контуре PIX</h3>
-          <p>Оптимизация бюджета отдела тестирования: AI + автоматизация + перестройка процессов. Ту же логику внедряю у вас.</p>
+          <p class="budget-label" data-i18n="b.effect.label">Эффект</p>
+          <h3 data-i18n="b.effect.title">~6 млн ₽/год на контуре PIX</h3>
+          <p data-i18n="b.effect.text">Оптимизация бюджета отдела тестирования: AI + автоматизация + перестройка процессов. Ту же логику внедряю у вас.</p>
         </article>
       </div>
       <div class="budget-ribbon reveal-child">
-        <p>Считаем не «сколько часов купили», а <strong>сколько бюджета QA освободили</strong> за счёт стабильного авторегресса и меньшей зависимости от ручного прогона.</p>
+        <p data-i18n-html="budget.ribbon">Считаем не «сколько часов купили», а <strong>сколько бюджета QA освободили</strong> за счёт стабильного авторегресса и меньшей зависимости от ручного прогона.</p>
       </div>
       <div class="budget-english reveal-child">
-        <p class="budget-label">Экономия на команде</p>
-        <p class="budget-english-line">Вместо 10 QA-специалистов — 1 QA AI-инженер</p>
-        <p>Один QA AI Engineer с оркестратором и автоматизацией закрывает объём, на который раньше нужна была большая ручная команда.</p>
+        <p class="budget-label" data-i18n="team.label">Экономия на команде</p>
+        <p class="budget-english-line" data-i18n="team.line">Вместо 10 QA-специалистов — 1 QA AI-инженер</p>
+        <p data-i18n="team.text">Один QA AI Engineer с оркестратором, мониторингом и автоматизацией закрывает объём, на который раньше нужна была большая ручная команда.</p>
       </div>
     </section>
 
     <section id="proof" class="block reveal">
-      <h2>Один стабильный авторегресс дешевле сотни разборов «кто что пропустил»</h2>
-      <p class="proof-intro">12+ лет в QA. Ниже — компании и измеримые итоги, которые перевожу в систему качества у клиентов.</p>
+      <h2 data-i18n="proof.title">Один стабильный авторегресс дешевле сотни разборов «кто что пропустил»</h2>
+      <p class="proof-intro" data-i18n="proof.intro">12+ лет в QA. Ниже — компании и измеримые итоги, которые перевожу в систему качества у клиентов.</p>
 
       <div class="proof-highlights">
         <article class="highlight reveal-child">
-          <p class="big">~6 млн ₽/год</p>
-          <p>Экономия на QA в PIX Robotics (AI + автоматизация + процессы)</p>
+          <p class="big" data-i18n="hl.money">~6 млн ₽/год</p>
+          <p data-i18n="hl.money.text">Экономия на QA в PIX Robotics (AI + автоматизация + процессы)</p>
         </article>
         <article class="highlight reveal-child">
-          <p class="big">24</p>
-          <p>Человека в QA-команде, собранной с нуля в МТС Digital</p>
+          <p class="big" data-i18n="hl.team">24</p>
+          <p data-i18n="hl.team.text">Человека в QA-команде, собранной с нуля в МТС Digital</p>
         </article>
         <article class="highlight reveal-child">
-          <p class="big">5д → 3ч</p>
-          <p>Сокращение backend-регресса в Gameram</p>
+          <p class="big" data-i18n="hl.time">5д → 3ч</p>
+          <p data-i18n="hl.time.text">Сокращение backend-регресса в Gameram</p>
         </article>
       </div>
 
@@ -300,163 +312,164 @@
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>PIX Robotics</h3>
-            <span>QA Auto Lead · 1 год</span>
+            <span data-i18n="pix.role">QA Auto Lead · 1 год</span>
           </div>
           <ul>
-            <li>Переписал фреймворк и реструктурировал отдел тестирования под 3 продукта</li>
-            <li>Внедрил классическую автоматизацию на Python + Playwright вместо старого робот-стека</li>
-            <li>Внедрил AI-агентов и AI-автоматизацию для ускорения покрытия и снижения расходов на QA</li>
-            <li>Стратегия тестирования, обучение команды, ревью, CI/CD в GitLab</li>
-            <li>Экономия на контуре тестирования порядка 6 млн ₽/год</li>
+            <li data-i18n="pix.1">Переписал фреймворк и реструктурировал отдел тестирования под 3 продукта</li>
+            <li data-i18n="pix.2">Внедрил классическую автоматизацию на Python + Playwright вместо старого робот-стека</li>
+            <li data-i18n="pix.3">Внедрил AI-агентов и AI-автоматизацию для ускорения покрытия и снижения расходов на QA</li>
+            <li data-i18n="pix.4">Стратегия тестирования, обучение команды, ревью, CI/CD в GitLab</li>
+            <li data-i18n="pix.5">Экономия на контуре тестирования порядка 6 млн ₽/год</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Клирфлоу</h3>
-            <span>QA Lead · 1 год 8 мес</span>
+            <span data-i18n="clear.role">QA Lead · 1 год 8 мес</span>
           </div>
           <ul>
-            <li>Собрал QA-функцию с нуля под продукт AI-агентов для корпоративного документооборота</li>
-            <li>Спроектировал и внедрил новый тестовый фреймворк под агентные сценарии и интеграции</li>
-            <li>Запустил классическую автоматизацию API / UI и регресс в CI</li>
-            <li>Внедрил AI-агентов в контур качества: кейсы, ревью, генерация и сопровождение автотестов</li>
-            <li>Снизил долю ручного прогона документов и маршрутов согласования за счёт AI-автоматизации</li>
+            <li data-i18n="clear.1">Собрал QA-функцию с нуля под продукт AI-агентов для корпоративного документооборота</li>
+            <li data-i18n="clear.2">Спроектировал и внедрил новый тестовый фреймворк под агентные сценарии и интеграции</li>
+            <li data-i18n="clear.3">Запустил классическую автоматизацию API / UI и регресс в CI</li>
+            <li data-i18n="clear.4">Внедрил AI-агентов в контур качества: кейсы, ревью, генерация и сопровождение автотестов</li>
+            <li data-i18n="clear.5">Снизил долю ручного прогона документов и маршрутов согласования за счёт AI-автоматизации</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>МТС Digital</h3>
-            <span>QA Lead · 4 года 2 мес</span>
+            <span data-i18n="mts.role">QA Lead · 4 года 2 мес</span>
           </div>
           <ul>
-            <li>Собрал QA-команду до 24 человек с нуля</li>
-            <li>Переписал подходы к качеству и запустил классическую автоматизацию на 4 проектах</li>
-            <li>Вырастил покрытие e2e и снизил дефекты на проде</li>
-            <li>Внедрил QA-процессы в микросервисной архитектуре</li>
-            <li>Обучил QA автоматизации на Python и разработчиков — e2e</li>
-            <li>Улучшил стабильность релизов и скорость доставки (ZBP / OKR)</li>
-            <li>Внедрил AI-агентов в контур тестирования и рабочие сценарии команды</li>
-            <li>Обучил сотрудников работе с AI-агентами и выстроил гейты / ревью результата</li>
+            <li data-i18n="mts.1">Собрал QA-команду до 24 человек с нуля</li>
+            <li data-i18n="mts.2">Переписал подходы к качеству и запустил классическую автоматизацию на 4 проектах</li>
+            <li data-i18n="mts.3">Вырастил покрытие e2e и снизил дефекты на проде</li>
+            <li data-i18n="mts.4">Внедрил QA-процессы в микросервисной архитектуре</li>
+            <li data-i18n="mts.5">Обучил QA автоматизации на Python и разработчиков — e2e</li>
+            <li data-i18n="mts.6">Улучшил стабильность релизов и скорость доставки (ZBP / OKR)</li>
+            <li data-i18n="mts.7">Внедрил AI-агентов в контур тестирования и рабочие сценарии команды</li>
+            <li data-i18n="mts.8">Обучил сотрудников работе с AI-агентами и выстроил гейты / ревью результата</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Честный ЗНАК</h3>
-            <span>QA Lead · 1 год 3 мес</span>
+            <span data-i18n="znak.role">QA Lead · 1 год 3 мес</span>
           </div>
           <ul>
-            <li>Перевёл QA-контур с разрозненных практик на единый отдел и процесс с нуля</li>
-            <li>Переписал тестовый фреймворк под высоконагруженные сценарии маркировки</li>
-            <li>Внедрил классическую автоматизацию API / UI и стабильный регресс в CI</li>
-            <li>Внедрил AI-агентов для ускорения кейсов, ревью и сопровождения автотестов</li>
-            <li>Сократил ручной объём регресса за счёт связки классики и AI-автоматизации</li>
+            <li data-i18n="znak.1">Перевёл QA-контур с разрозненных практик на единый отдел и процесс с нуля</li>
+            <li data-i18n="znak.2">Переписал тестовый фреймворк под высоконагруженные сценарии маркировки</li>
+            <li data-i18n="znak.3">Внедрил классическую автоматизацию API / UI и стабильный регресс в CI</li>
+            <li data-i18n="znak.4">Внедрил AI-агентов для ускорения кейсов, ревью и сопровождения автотестов</li>
+            <li data-i18n="znak.5">Сократил ручной объём регресса за счёт связки классики и AI-автоматизации</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Круиз.Онлайн</h3>
-            <span>QA Lead · 1 год 11 мес</span>
+            <span data-i18n="cruise.role">QA Lead · 1 год 11 мес</span>
           </div>
           <ul>
-            <li>Собрал отдел тестирования с нуля под web и booking-контур</li>
-            <li>С нуля внедрил классическую автоматизацию критичных пользовательских сценариев</li>
-            <li>Переписал каркас автотестов под быстрый релизный цикл</li>
-            <li>Внедрил AI-агентов в подготовку кейсов, ревью и генерацию автотестов</li>
-            <li>Ускорил регресс и снизил зависимость от ручного прогона перед релизами</li>
+            <li data-i18n="cruise.1">Собрал отдел тестирования с нуля под web и booking-контур</li>
+            <li data-i18n="cruise.2">С нуля внедрил классическую автоматизацию критичных пользовательских сценариев</li>
+            <li data-i18n="cruise.3">Переписал каркас автотестов под быстрый релизный цикл</li>
+            <li data-i18n="cruise.4">Внедрил AI-агентов в подготовку кейсов, ревью и генерацию автотестов</li>
+            <li data-i18n="cruise.5">Ускорил регресс и снизил зависимость от ручного прогона перед релизами</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>2ГИС</h3>
-            <span>Senior QA Engineer · 2 года</span>
+            <span data-i18n="gis.role">Senior QA Engineer · 2 года</span>
           </div>
           <ul>
-            <li>Усилил QA-контур гео-сервисов и SDK: процессы, покрытие, релизные гейты</li>
-            <li>Переписал часть автотестового каркаса и внедрил классическую автоматизацию ключевых сценариев</li>
-            <li>Оптимизировал подготовку тестовых данных (карты, стили, города)</li>
-            <li>Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и ускорения регресса</li>
-            <li>Снизил количество багов в релизах web / mobile / backend</li>
+            <li data-i18n="gis.1">Усилил QA-контур гео-сервисов и SDK: процессы, покрытие, релизные гейты</li>
+            <li data-i18n="gis.2">Переписал часть автотестового каркаса и внедрил классическую автоматизацию ключевых сценариев</li>
+            <li data-i18n="gis.3">Оптимизировал подготовку тестовых данных (карты, стили, города)</li>
+            <li data-i18n="gis.4">Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и ускорения регресса</li>
+            <li data-i18n="gis.5">Снизил количество багов в релизах web / mobile / backend</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Первый Бит</h3>
-            <span>QA Lead · 1 год 5 мес</span>
+            <span data-i18n="bit.role">QA Lead · 1 год 5 мес</span>
           </div>
           <ul>
-            <li>Собрал QA-отдел с нуля под проектные и продуктовые контуры</li>
-            <li>Внедрил классическую автоматизацию регресса и интеграционных сценариев</li>
-            <li>Переписал фреймворк под единый стандарт кейсов, отчётности и CI</li>
-            <li>Внедрил AI-агентов для ускорения тест-дизайна и сопровождения автотестов</li>
-            <li>Снизил стоимость ручного прогона за счёт AI-автоматизации повторяемых проверок</li>
+            <li data-i18n="bit.1">Собрал QA-отдел с нуля под проектные и продуктовые контуры</li>
+            <li data-i18n="bit.2">Внедрил классическую автоматизацию регресса и интеграционных сценариев</li>
+            <li data-i18n="bit.3">Переписал фреймворк под единый стандарт кейсов, отчётности и CI</li>
+            <li data-i18n="bit.4">Внедрил AI-агентов для ускорения тест-дизайна и сопровождения автотестов</li>
+            <li data-i18n="bit.5">Снизил стоимость ручного прогона за счёт AI-автоматизации повторяемых проверок</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>РДВ-софт · Работа.ру</h3>
-            <span>Senior QA Engineer · 2 года 1 мес</span>
+            <span data-i18n="rdv.role">Senior QA Engineer · 2 года 1 мес</span>
           </div>
           <ul>
-            <li>Перестроил процессы QA и усилил регресс web / mobile с нуля по критичным потокам</li>
-            <li>Внедрил классическую автоматизацию ключевых сценариев и ускорил цикл до релиза</li>
-            <li>Переписал подход к тест-планам, метрикам и онбордингу новых QA</li>
-            <li>Внедрил AI-агентов в подготовку кейсов и сопровождение автоматизации</li>
-            <li>Повысил стабильность релизов и снизил долю ручного прогона</li>
+            <li data-i18n="rdv.1">Перестроил процессы QA и усилил регресс web / mobile с нуля по критичным потокам</li>
+            <li data-i18n="rdv.2">Внедрил классическую автоматизацию ключевых сценариев и ускорил цикл до релиза</li>
+            <li data-i18n="rdv.3">Переписал подход к тест-планам, метрикам и онбордингу новых QA</li>
+            <li data-i18n="rdv.4">Внедрил AI-агентов в подготовку кейсов и сопровождение автоматизации</li>
+            <li data-i18n="rdv.5">Повысил стабильность релизов и снизил долю ручного прогона</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Gameram</h3>
-            <span>Lead QA · 1 год 6 мес</span>
+            <span data-i18n="game.role">Lead QA · 1 год 6 мес</span>
           </div>
           <ul>
-            <li>Построил QA-отдел и процессы с нуля</li>
-            <li>Внедрил классическую автоматизацию API и переписал каркас под быстрый регресс</li>
-            <li>Сократил регресс backend с 5 дней до 3 часов, mobile — с 4 дней до 1 дня</li>
-            <li>Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и генерации проверок</li>
-            <li>Повысил скорость релизов (web, mobile, API, websocket)</li>
+            <li data-i18n="game.1">Построил QA-отдел и процессы с нуля</li>
+            <li data-i18n="game.2">Внедрил классическую автоматизацию API и переписал каркас под быстрый регресс</li>
+            <li data-i18n="game.3">Сократил регресс backend с 5 дней до 3 часов, mobile — с 4 дней до 1 дня</li>
+            <li data-i18n="game.4">Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и генерации проверок</li>
+            <li data-i18n="game.5">Повысил скорость релизов (web, mobile, API, websocket)</li>
           </ul>
         </article>
 
         <article class="achieve reveal-child">
           <div class="achieve-head">
             <h3>Zebrains</h3>
-            <span>QA Automation Engineer · 1 год 1 мес</span>
+            <span data-i18n="zeb.role">QA Automation Engineer · 1 год 1 мес</span>
           </div>
           <ul>
-            <li>Собрал автоматизационный контур с нуля на web-продуктах</li>
-            <li>Внедрил классическую UI-автоматизацию (Python, Pytest, Selenium)</li>
-            <li>Переписал подход к регрессу и стабильности прогонов</li>
-            <li>Внедрил AI-агентов для ускорения кейсов и сопровождения автотестов</li>
-            <li>Повысил качество продуктов (генератор лендингов Avito, маркетплейс «Очкарик»)</li>
+            <li data-i18n="zeb.1">Собрал автоматизационный контур с нуля на web-продуктах</li>
+            <li data-i18n="zeb.2">Внедрил классическую UI-автоматизацию (Python, Pytest, Selenium)</li>
+            <li data-i18n="zeb.3">Переписал подход к регрессу и стабильности прогонов</li>
+            <li data-i18n="zeb.4">Внедрил AI-агентов для ускорения кейсов и сопровождения автотестов</li>
+            <li data-i18n="zeb.5">Повысил качество продуктов (генератор лендингов Avito, маркетплейс «Очкарик»)</li>
           </ul>
         </article>
       </div>
     </section>
 
     <section id="offer" class="block reveal">
-      <h2>Что входит в QA System</h2>
+      <h2 data-i18n="offer.title">Что входит в QA System</h2>
       <ul class="list">
-        <li class="reveal-child">Каркас Python · Pytest · Playwright</li>
-        <li class="reveal-child">CI, Allure, quality-gate ревьюер MR</li>
-        <li class="reveal-child">Оркестратор ролей для работы с AI</li>
-        <li class="reveal-child">Discovery стенда и API</li>
-        <li class="reveal-child">Кейсы, чек-листы, ревью документации</li>
-        <li class="reveal-child">Lead-процесс для вашей команды</li>
+        <li class="reveal-child" data-i18n="offer.1">Каркас Python · Pytest · Playwright</li>
+        <li class="reveal-child" data-i18n="offer.2">CI, Allure, quality-gate ревьюер MR</li>
+        <li class="reveal-child" data-i18n="offer.3">ИИ-инструмент и оркестратор ролей</li>
+        <li class="reveal-child" data-i18n="offer.4">Мониторинг прогонов и регулярное обновление автотестов</li>
+        <li class="reveal-child" data-i18n="offer.5">Discovery стенда и API</li>
+        <li class="reveal-child" data-i18n="offer.6">Кейсы, чек-листы, ревью документации</li>
+        <li class="reveal-child" data-i18n="offer.7">Lead-процесс для вашей команды</li>
       </ul>
 
       <aside class="orch-banner reveal-child">
-        <p class="budget-label">Оркестратор</p>
-        <h3>Собран из реального опыта людей в тестировании</h3>
-        <p>
+        <p class="budget-label" data-i18n="orch.label">Оркестратор</p>
+        <h3 data-i18n="orch.title">Собран из реального опыта людей в тестировании</h3>
+        <p data-i18n="orch.text">
           Роли, гейты, стандарты слоёв, ревью и анти-flake — не «абстрактные промпты», а практика Lead/Senior/автоматизаторов:
           дизайн теста, assertions, CI, обучение джунов, покрытие и честный quality-gate.
           Этот опыт встроен в процесс работы с AI на вашем проекте.
@@ -465,34 +478,34 @@
     </section>
 
     <section id="pricing" class="block reveal">
-      <h2>Тарифы</h2>
-      <p class="proof-intro">Нажмите на карточку — откроется полный состав тарифа.</p>
+      <h2 data-i18n="pricing.title">Тарифы</h2>
+      <p class="proof-intro" data-i18n="pricing.intro">Нажмите на карточку — откроется полный состав тарифа.</p>
       <div class="prices">
         <button type="button" class="price-card reveal-child" data-plan="automation" aria-haspopup="dialog">
           <h3>Automation</h3>
-          <p class="price">320 000 ₽<span>/мес</span></p>
-          <p>Каркас, CI, автотесты</p>
-          <span class="card-hint">Открыть состав →</span>
+          <p class="price">320 000 ₽<span data-i18n="price.per">/мес</span></p>
+          <p data-i18n="price.auto.sub">Каркас, CI, автотесты</p>
+          <span class="card-hint" data-i18n="price.hint">Открыть состав →</span>
         </button>
         <button type="button" class="price-card featured reveal-child" data-plan="system" aria-haspopup="dialog">
           <h3>QA System</h3>
-          <p class="price">400 000 ₽<span>/мес</span></p>
-          <p>Полный контур сопровождения</p>
-          <span class="card-hint">Открыть состав →</span>
+          <p class="price">400 000 ₽<span data-i18n="price.per">/мес</span></p>
+          <p data-i18n="price.system.sub">Полный контур сопровождения</p>
+          <span class="card-hint" data-i18n="price.hint">Открыть состав →</span>
         </button>
         <button type="button" class="price-card reveal-child" data-plan="build" aria-haspopup="dialog">
           <h3>Build</h3>
-          <p class="price">450 000 ₽<span>/мес</span></p>
-          <p>Стройка 1–3 месяца</p>
-          <span class="card-hint">Открыть состав →</span>
+          <p class="price">450 000 ₽<span data-i18n="price.per">/мес</span></p>
+          <p data-i18n="price.build.sub">Стройка 1–3 месяца</p>
+          <span class="card-hint" data-i18n="price.hint">Открыть состав →</span>
         </button>
       </div>
-      <p class="note">Старт: Audit 200 000 ₽ разово.</p>
+      <p class="note" data-i18n="pricing.note">Старт: Audit 200 000 ₽ разово. Договор с самозанятым / ИП в России.</p>
     </section>
 
     <section class="block reveal">
-      <h2>Кто ведёт</h2>
-      <p>Алёшин Александр — QA Lead / QA Automation Lead, 12+ лет (PIX, Клирфлоу, МТС Digital, Честный ЗНАК, Круиз.Онлайн, 2ГИС, Первый Бит и др.).</p>
+      <h2 data-i18n="who.title">Кто ведёт</h2>
+      <p data-i18n="who.text">Алёшин Александр — QA Lead / QA Automation Lead, 12+ лет (PIX, Клирфлоу, МТС Digital, Честный ЗНАК, Круиз.Онлайн, 2ГИС, Первый Бит и др.).</p>
       <p class="contact-line">
         Telegram:
         <a class="tg-link" href="https://t.me/moganis" target="_blank" rel="noopener">@moganis</a>
@@ -500,36 +513,36 @@
     </section>
 
     <section id="faq" class="block reveal">
-      <h2>Частые вопросы</h2>
+      <h2 data-i18n="faq.title">Частые вопросы</h2>
       <div class="faq-list">
         <details class="faq-item reveal-child">
-          <summary>Чем это лучше найма штатного QA Lead?</summary>
-          <p>Готовая система сразу: стратегия, фреймворк, CI, покрытие и AI-оркестратор с боевым опытом — без месяцев поиска, онбординга и раздувания ФОТ.</p>
+          <summary data-i18n="faq.1.q">Чем это лучше найма штатного QA Lead?</summary>
+          <p data-i18n="faq.1.a">Готовая система сразу: стратегия, фреймворк, CI, ИИ-инструмент, мониторинг и обновление автотестов — без месяцев поиска, онбординга и раздувания ФОТ.</p>
         </details>
         <details class="faq-item reveal-child">
-          <summary>С чего начать сотрудничество?</summary>
-          <p>Со старта Audit за 200 000 ₽: оценка зрелости QA, узкие места регресса и roadmap. Дальше — Build или System.</p>
+          <summary data-i18n="faq.2.q">С чего начать сотрудничество?</summary>
+          <p data-i18n="faq.2.a">Со старта Audit за 200 000 ₽: оценка зрелости QA, узкие места регресса и roadmap. Дальше — Build или System.</p>
         </details>
         <details class="faq-item reveal-child">
-          <summary>Какой стек и формат работы?</summary>
-          <p>Python, Pytest, Playwright, Allure, CI quality-gate и AI-оркестратор. Формат — remote по России, связь в Telegram.</p>
+          <summary data-i18n="faq.3.q">Какой стек и формат работы?</summary>
+          <p data-i18n="faq.3.a">Python, Pytest, Playwright, Allure, CI quality-gate, ИИ-инструмент, мониторинг прогонов и регулярное обновление автотестов. Формат — remote по России, связь в Telegram.</p>
         </details>
         <details class="faq-item reveal-child">
-          <summary>Как связаться?</summary>
-          <p>Telegram <a href="https://t.me/moganis" target="_blank" rel="noopener">@moganis</a>, телефон <a href="tel:+79535982808">+7 953 598 28 08</a>, почта <a href="mailto:krsk.1994@mail.ru">krsk.1994@mail.ru</a>.</p>
+          <summary data-i18n="faq.4.q">Как связаться?</summary>
+          <p data-i18n-html="faq.4.a">Telegram <a href="https://t.me/moganis" target="_blank" rel="noopener">@moganis</a>, телефон <a href="tel:+79535982808">+7 953 598 28 08</a>, почта <a href="mailto:krsk.1994@mail.ru">krsk.1994@mail.ru</a>.</p>
         </details>
       </div>
     </section>
 
     <section class="block cta-end reveal">
-      <h2>Следующий шаг</h2>
-      <p>Короткий созвон → Audit → решение по Build.</p>
-      <a class="btn btn-pulse" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram">Написать @moganis</a>
+      <h2 data-i18n="cta.title">Следующий шаг</h2>
+      <p data-i18n="cta.text">Короткий созвон → Audit → решение по Build.</p>
+      <a class="btn btn-pulse" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram" data-i18n="cta.btn">Написать @moganis</a>
     </section>
   </main>
 
   <footer class="reveal">
-    <p>QA AI Process · Самозанятый / ИП · Россия, remote</p>
+    <p data-i18n="footer.legal">QA AI Process · Самозанятый / ИП · Россия, remote</p>
     <p>
       <a href="https://t.me/moganis" target="_blank" rel="noopener">Telegram @moganis</a>
       ·
@@ -542,16 +555,17 @@
   <div class="modal" id="plan-modal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">×</button>
+      <button type="button" class="modal-close" data-close-modal data-i18n-attr="aria-label:modal.close" aria-label="Закрыть">×</button>
       <p class="budget-label" id="modal-price"></p>
       <h3 id="modal-title"></h3>
       <p id="modal-lead"></p>
       <ul id="modal-list"></ul>
-      <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener">Обсудить тариф в Telegram</a>
+      <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener" data-i18n="modal.cta">Обсудить тариф в Telegram</a>
     </div>
   </div>
 
   <script src="seo-config.js"></script>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -85,6 +85,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
   width: min(1120px, calc(100% - 3rem));
   margin-inline: auto;
   padding: 1.25rem 0;
@@ -104,7 +106,42 @@ body {
   transform: translateY(-1px);
 }
 
-nav { display: flex; gap: 1.25rem; align-items: center; }
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.locale-bar {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.switch {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(18, 32, 26, 0.55);
+}
+.switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 0.32rem 0.62rem;
+  cursor: pointer;
+}
+.switch button.is-active {
+  background: var(--accent);
+  color: #04140c;
+}
+
+nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 nav a {
   color: var(--ink);
   text-decoration: none;
@@ -624,6 +661,7 @@ body.modal-open { overflow: hidden; }
   .budget-grid,
   .proof-highlights { grid-template-columns: 1fr; }
   nav a:not(.btn) { display: none; }
+  .top-tools { width: 100%; justify-content: space-between; }
   .brand-hero { font-size: clamp(2.4rem, 12vw, 3.4rem); }
 }
 
