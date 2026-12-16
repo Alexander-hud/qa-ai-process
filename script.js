@@ -219,9 +219,28 @@ function applyWebmasterVerification() {
 /**
  * Подключает Яндекс.Метрику, если в конфиге указан ID счётчика.
  */
+/**
+ * Собирает все ID счётчиков Метрики из конфига, без пустых и повторов.
+ */
+function getMetrikaIds() {
+  const config = getSeoConfig();
+  const raw = [config.yandexMetrikaId].concat(config.yandexMetrikaExtraIds || []);
+  const ids = [];
+  raw.forEach((value) => {
+    const id = String(value || "").trim();
+    if (id && ids.indexOf(id) === -1) {
+      ids.push(id);
+    }
+  });
+  return ids;
+}
+
+/**
+ * Подключает Яндекс.Метрику для всех счётчиков из конфига.
+ */
 function initYandexMetrika() {
-  const id = String(getSeoConfig().yandexMetrikaId || "").trim();
-  if (!id) {
+  const ids = getMetrikaIds();
+  if (!ids.length) {
     return;
   }
 
@@ -234,7 +253,7 @@ function initYandexMetrika() {
 
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + encodeURIComponent(id);
+  script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + encodeURIComponent(ids[0]);
   const firstScript = document.getElementsByTagName("script")[0];
   if (firstScript && firstScript.parentNode) {
     firstScript.parentNode.insertBefore(script, firstScript);
@@ -242,23 +261,25 @@ function initYandexMetrika() {
     document.head.appendChild(script);
   }
 
-  window.ym(Number(id), "init", {
-    ssr: true,
-    webvisor: true,
-    clickmap: true,
-    ecommerce: "dataLayer",
-    referrer: document.referrer,
-    url: location.href,
-    accurateTrackBounce: true,
-    trackLinks: true,
-  });
+  ids.forEach((id) => {
+    window.ym(Number(id), "init", {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true,
+    });
 
-  const noscript = document.createElement("noscript");
-  noscript.innerHTML =
-    '<div><img src="https://mc.yandex.ru/watch/' +
-    id +
-    '" style="position:absolute;left:-9999px" alt="" /></div>';
-  document.body.appendChild(noscript);
+    const noscript = document.createElement("noscript");
+    noscript.innerHTML =
+      '<div><img src="https://mc.yandex.ru/watch/' +
+      id +
+      '" style="position:absolute;left:-9999px" alt="" /></div>';
+    document.body.appendChild(noscript);
+  });
 }
 
 /**

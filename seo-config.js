@@ -5,8 +5,10 @@
 window.SITE_SEO = {
   /** Канонический адрес сайта (без слэша в конце) */
   siteUrl: "https://lead-qa.ru",
-  /** ID счётчика Яндекс.Метрики (число) */
-  yandexMetrikaId: "115131597",
+  /** Основной счётчик: его открыта проверка в Метрике */
+  yandexMetrikaId: "115131700",
+  /** Второй счётчик из присланного кода установки */
+  yandexMetrikaExtraIds: ["115131597"],
   /** ID Google Analytics 4, вида G-XXXXXXXX */
   googleAnalyticsId: "",
   /** Код подтверждения Яндекс.Вебмастера */
