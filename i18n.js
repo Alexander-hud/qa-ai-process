@@ -273,14 +273,14 @@ window.SITE_COPY = {
 window.SITE_MARKET = {
   rf: {
     ru: {
-      "hero.eyebrow": "QA AI аутсорс · Россия · процесс, не часы",
+      "hero.eyebrow": "QA AI аутсорс",
       "faq.3.q": "Какой стек и формат работы?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, CI quality-gate, ИИ-инструмент, мониторинг прогонов и регулярное обновление автотестов. Формат — remote по России, связь в Telegram.",
       "pricing.note": "Старт: Audit 200 000 ₽ разово. Договор с самозанятым / ИП в России.",
       "footer.legal": "QA AI Process · Самозанятый / ИП · Россия, remote",
     },
     en: {
-      "hero.eyebrow": "QA AI outsourcing · Russia · process, not hours",
+      "hero.eyebrow": "QA AI outsourcing",
       "faq.3.q": "What is the stack and the way of working?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, a CI quality gate, an AI tool, run monitoring and regular autotest updates. Remote across Russia, contact on Telegram.",
       "pricing.note": "Start: Audit 200,000 ₽ one-off. Contract with a sole proprietor in Russia.",
@@ -289,14 +289,14 @@ window.SITE_MARKET = {
   },
   intl: {
     ru: {
-      "hero.eyebrow": "QA AI аутсорс · СНГ и Европа · процесс, не часы",
+      "hero.eyebrow": "QA AI аутсорс",
       "faq.3.q": "Какой стек и формат работы?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, CI quality-gate, ИИ-инструмент, мониторинг прогонов и регулярное обновление автотестов. Формат — remote по СНГ и Европе, связь в Telegram.",
       "pricing.note": "Старт: Audit 200 000 ₽ разово. Remote по СНГ и Европе, цены в рублях.",
       "footer.legal": "QA AI Process · Remote · СНГ и Европа",
     },
     en: {
-      "hero.eyebrow": "QA AI outsourcing · CIS & Europe · process, not hours",
+      "hero.eyebrow": "QA AI outsourcing",
       "faq.3.q": "What is the stack and the way of working?",
       "faq.3.a": "Python, Pytest, Playwright, Allure, a CI quality gate, an AI tool, run monitoring and regular autotest updates. Remote across CIS and Europe, contact on Telegram.",
       "pricing.note": "Start: Audit 200,000 ₽ one-off. Remote across CIS and Europe, prices in RUB.",
