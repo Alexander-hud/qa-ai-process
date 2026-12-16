@@ -1,0 +1,18 @@
+{
+  "name": "QA AI Process",
+  "short_name": "QA AI Process",
+  "description": "Fractional QA Lead, автоматизация и AI-оркестратор для снижения бюджета на тестирование",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1210",
+  "theme_color": "#0b1210",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

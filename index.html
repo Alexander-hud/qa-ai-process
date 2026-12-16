@@ -1,0 +1,557 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QA AI Process — аутсорс QA Lead, автоматизация и AI для снижения бюджета на тестирование</title>
+  <meta name="description" content="QA AI Process: fractional QA Lead + автоматизация Python/Playwright + AI-оркестратор. Оптимизация бюджета QA без раздувания штата. Audit, Build, System. Россия, remote." />
+  <meta name="keywords" content="QA аутсорс, QA Lead, автоматизация тестирования, Python Playwright, AI тестирование, оркестратор QA, снижение бюджета QA, автотесты CI, fractional QA, регресс автоматизация" />
+  <meta name="author" content="Алёшин Александр" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="yandex" content="index, follow" />
+  <meta name="theme-color" content="#0b1210" />
+  <meta name="format-detection" content="telephone=yes" />
+  <meta name="geo.region" content="RU" />
+  <meta name="geo.placename" content="Russia" />
+  <meta name="language" content="Russian" />
+  <link rel="canonical" href="https://lead-qa.ru/" />
+  <link rel="alternate" hreflang="ru" href="https://lead-qa.ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://lead-qa.ru/" />
+
+  <!-- Подтверждение вебмастеров: значения подставляются из seo-config.js -->
+  <meta name="yandex-verification" content="" />
+  <meta name="google-site-verification" content="" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="QA AI Process" />
+  <meta property="og:url" content="https://lead-qa.ru/" />
+  <meta property="og:title" content="QA AI Process — система качества и оптимизация бюджета QA" />
+  <meta property="og:description" content="Fractional QA Lead + автоматизация + AI-оркестратор. Снижаем стоимость качества без раздувания штата." />
+  <meta property="og:image" content="https://lead-qa.ru/og-image.svg" />
+  <meta property="og:image:alt" content="QA AI Process — система качества для продукта" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QA AI Process — QA Lead, автоматизация и AI" />
+  <meta name="twitter:description" content="Оптимизация бюджета QA: фреймворк, CI, AI-оркестратор. Audit / Build / System." />
+  <meta name="twitter:image" content="https://lead-qa.ru/og-image.svg" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lead-qa.ru/#website",
+        "url": "https://lead-qa.ru/",
+        "name": "QA AI Process",
+        "description": "Аутсорс QA Lead, автоматизация тестирования и AI-оркестратор для снижения бюджета на QA",
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "https://lead-qa.ru/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://lead-qa.ru/#org",
+        "name": "QA AI Process",
+        "url": "https://lead-qa.ru/",
+        "logo": "https://lead-qa.ru/favicon.svg",
+        "email": "krsk.1994@mail.ru",
+        "telephone": "+79535982808",
+        "sameAs": ["https://t.me/moganis"],
+        "areaServed": "RU",
+        "founder": { "@id": "https://lead-qa.ru/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lead-qa.ru/#person",
+        "name": "Алёшин Александр",
+        "jobTitle": "QA Lead / QA Automation Lead",
+        "url": "https://lead-qa.ru/",
+        "email": "krsk.1994@mail.ru",
+        "telephone": "+79535982808",
+        "sameAs": ["https://t.me/moganis"],
+        "knowsAbout": [
+          "QA Lead",
+          "test automation",
+          "Python",
+          "Playwright",
+          "AI agents for QA",
+          "CI/CD quality gates"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://lead-qa.ru/#service",
+        "name": "QA AI Process",
+        "url": "https://lead-qa.ru/",
+        "image": "https://lead-qa.ru/og-image.svg",
+        "description": "Fractional QA Lead, автоматизация на Python/Playwright и AI-оркестратор для оптимизации бюджета тестирования",
+        "provider": { "@id": "https://lead-qa.ru/#person" },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Russia"
+        },
+        "serviceType": [
+          "QA outsourcing",
+          "Test automation",
+          "QA process consulting",
+          "AI-assisted QA"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Audit",
+            "price": "200000",
+            "priceCurrency": "RUB",
+            "description": "Разовый аудит системы качества"
+          },
+          {
+            "@type": "Offer",
+            "name": "Automation",
+            "price": "320000",
+            "priceCurrency": "RUB",
+            "unitText": "MONTH",
+            "description": "Каркас, CI, автотесты"
+          },
+          {
+            "@type": "Offer",
+            "name": "QA System",
+            "price": "400000",
+            "priceCurrency": "RUB",
+            "unitText": "MONTH",
+            "description": "Полный контур сопровождения"
+          },
+          {
+            "@type": "Offer",
+            "name": "Build",
+            "price": "450000",
+            "priceCurrency": "RUB",
+            "unitText": "MONTH",
+            "description": "Стройка системы качества 1–3 месяца"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lead-qa.ru/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Чем QA AI Process отличается от найма штатного QA Lead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Вы получаете готовую систему: стратегию, фреймворк, CI, покрытие и AI-оркестратор с боевым опытом — без месяцев онбординга, налогов и раздувания штата."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "С какого тарифа лучше начать?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Обычно со старта Audit за 200 000 ₽: фиксируем зрелость QA, риски регресса и roadmap. Дальше — Build или System под ваш контур."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какой стек автоматизации используется?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Python, Pytest, Playwright, Allure, CI quality-gate и AI-оркестратор ролей для ускорения кейсов и автотестов без потери контроля качества."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Работаете удалённо по России?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, формат remote по России. Связь в Telegram @moganis или по телефону +7 953 598 28 08."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://lead-qa.ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Бюджет QA",
+            "item": "https://lead-qa.ru/#budget"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Тарифы",
+            "item": "https://lead-qa.ru/#pricing"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Результат",
+            "item": "https://lead-qa.ru/#proof"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="top reveal">
+    <div class="top-inner">
+      <a class="brand" href="#top">QA AI Process</a>
+      <nav>
+        <a href="#budget">Бюджет</a>
+        <a href="#offer">Оффер</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#proof">Результат</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-sm" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_nav">@moganis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow reveal">QA AI аутсорс · процесс, не часы</p>
+      <h1 class="brand-hero reveal">QA AI Process</h1>
+      <p class="lead reveal">Система качества для продукта: фреймворк, CI, AI-оркестратор и измеримое покрытие — вместо найма Lead и месяцев хаоса.</p>
+      <div class="cta reveal">
+        <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_hero">Запросить Audit в Telegram</a>
+        <a class="btn btn-ghost" href="#pricing">Смотреть тарифы</a>
+      </div>
+    </section>
+
+    <section id="budget" class="block reveal">
+      <h2>Оптимизация бюджета на QA</h2>
+      <p class="proof-intro">Главное преимущество: не раздувать штат, а снизить стоимость качества через автоматизацию, AI-процесс и понятную систему.</p>
+      <div class="budget-grid">
+        <article class="budget-card reveal-child">
+          <p class="budget-label">Вместо</p>
+          <h3>Штатный Lead + автоматизатор + инфра</h3>
+          <p>Поиск, онбординг, налоги, месяцы без результата и ручной регресс, который дорожает с каждым релизом.</p>
+        </article>
+        <article class="budget-card budget-card-accent reveal-child">
+          <p class="budget-label">Получаете</p>
+          <h3>QA AI Process как функция</h3>
+          <p>Стратегия, каркас, CI, покрытие и оркестратор уже с боевым опытом — быстрее выход на экономию часов регресса.</p>
+        </article>
+        <article class="budget-card reveal-child">
+          <p class="budget-label">Эффект</p>
+          <h3>~6 млн ₽/год на контуре PIX</h3>
+          <p>Оптимизация бюджета отдела тестирования: AI + автоматизация + перестройка процессов. Ту же логику внедряю у вас.</p>
+        </article>
+      </div>
+      <div class="budget-ribbon reveal-child">
+        <p>Считаем не «сколько часов купили», а <strong>сколько бюджета QA освободили</strong> за счёт стабильного авторегресса и меньшей зависимости от ручного прогона.</p>
+      </div>
+      <div class="budget-english reveal-child">
+        <p class="budget-label">Экономия на команде</p>
+        <p class="budget-english-line">Вместо 10 QA-специалистов — 1 QA AI-инженер</p>
+        <p>Один QA AI Engineer с оркестратором и автоматизацией закрывает объём, на который раньше нужна была большая ручная команда.</p>
+      </div>
+    </section>
+
+    <section id="proof" class="block reveal">
+      <h2>Один стабильный авторегресс дешевле сотни разборов «кто что пропустил»</h2>
+      <p class="proof-intro">12+ лет в QA. Ниже — компании и измеримые итоги, которые перевожу в систему качества у клиентов.</p>
+
+      <div class="proof-highlights">
+        <article class="highlight reveal-child">
+          <p class="big">~6 млн ₽/год</p>
+          <p>Экономия на QA в PIX Robotics (AI + автоматизация + процессы)</p>
+        </article>
+        <article class="highlight reveal-child">
+          <p class="big">24</p>
+          <p>Человека в QA-команде, собранной с нуля в МТС Digital</p>
+        </article>
+        <article class="highlight reveal-child">
+          <p class="big">5д → 3ч</p>
+          <p>Сокращение backend-регресса в Gameram</p>
+        </article>
+      </div>
+
+      <div class="achievements">
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>PIX Robotics</h3>
+            <span>QA Auto Lead · 1 год</span>
+          </div>
+          <ul>
+            <li>Переписал фреймворк и реструктурировал отдел тестирования под 3 продукта</li>
+            <li>Внедрил классическую автоматизацию на Python + Playwright вместо старого робот-стека</li>
+            <li>Внедрил AI-агентов и AI-автоматизацию для ускорения покрытия и снижения расходов на QA</li>
+            <li>Стратегия тестирования, обучение команды, ревью, CI/CD в GitLab</li>
+            <li>Экономия на контуре тестирования порядка 6 млн ₽/год</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Клирфлоу</h3>
+            <span>QA Lead · 1 год 8 мес</span>
+          </div>
+          <ul>
+            <li>Собрал QA-функцию с нуля под продукт AI-агентов для корпоративного документооборота</li>
+            <li>Спроектировал и внедрил новый тестовый фреймворк под агентные сценарии и интеграции</li>
+            <li>Запустил классическую автоматизацию API / UI и регресс в CI</li>
+            <li>Внедрил AI-агентов в контур качества: кейсы, ревью, генерация и сопровождение автотестов</li>
+            <li>Снизил долю ручного прогона документов и маршрутов согласования за счёт AI-автоматизации</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>МТС Digital</h3>
+            <span>QA Lead · 4 года 2 мес</span>
+          </div>
+          <ul>
+            <li>Собрал QA-команду до 24 человек с нуля</li>
+            <li>Переписал подходы к качеству и запустил классическую автоматизацию на 4 проектах</li>
+            <li>Вырастил покрытие e2e и снизил дефекты на проде</li>
+            <li>Внедрил QA-процессы в микросервисной архитектуре</li>
+            <li>Обучил QA автоматизации на Python и разработчиков — e2e</li>
+            <li>Улучшил стабильность релизов и скорость доставки (ZBP / OKR)</li>
+            <li>Внедрил AI-агентов в контур тестирования и рабочие сценарии команды</li>
+            <li>Обучил сотрудников работе с AI-агентами и выстроил гейты / ревью результата</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Честный ЗНАК</h3>
+            <span>QA Lead · 1 год 3 мес</span>
+          </div>
+          <ul>
+            <li>Перевёл QA-контур с разрозненных практик на единый отдел и процесс с нуля</li>
+            <li>Переписал тестовый фреймворк под высоконагруженные сценарии маркировки</li>
+            <li>Внедрил классическую автоматизацию API / UI и стабильный регресс в CI</li>
+            <li>Внедрил AI-агентов для ускорения кейсов, ревью и сопровождения автотестов</li>
+            <li>Сократил ручной объём регресса за счёт связки классики и AI-автоматизации</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Круиз.Онлайн</h3>
+            <span>QA Lead · 1 год 11 мес</span>
+          </div>
+          <ul>
+            <li>Собрал отдел тестирования с нуля под web и booking-контур</li>
+            <li>С нуля внедрил классическую автоматизацию критичных пользовательских сценариев</li>
+            <li>Переписал каркас автотестов под быстрый релизный цикл</li>
+            <li>Внедрил AI-агентов в подготовку кейсов, ревью и генерацию автотестов</li>
+            <li>Ускорил регресс и снизил зависимость от ручного прогона перед релизами</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>2ГИС</h3>
+            <span>Senior QA Engineer · 2 года</span>
+          </div>
+          <ul>
+            <li>Усилил QA-контур гео-сервисов и SDK: процессы, покрытие, релизные гейты</li>
+            <li>Переписал часть автотестового каркаса и внедрил классическую автоматизацию ключевых сценариев</li>
+            <li>Оптимизировал подготовку тестовых данных (карты, стили, города)</li>
+            <li>Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и ускорения регресса</li>
+            <li>Снизил количество багов в релизах web / mobile / backend</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Первый Бит</h3>
+            <span>QA Lead · 1 год 5 мес</span>
+          </div>
+          <ul>
+            <li>Собрал QA-отдел с нуля под проектные и продуктовые контуры</li>
+            <li>Внедрил классическую автоматизацию регресса и интеграционных сценариев</li>
+            <li>Переписал фреймворк под единый стандарт кейсов, отчётности и CI</li>
+            <li>Внедрил AI-агентов для ускорения тест-дизайна и сопровождения автотестов</li>
+            <li>Снизил стоимость ручного прогона за счёт AI-автоматизации повторяемых проверок</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>РДВ-софт · Работа.ру</h3>
+            <span>Senior QA Engineer · 2 года 1 мес</span>
+          </div>
+          <ul>
+            <li>Перестроил процессы QA и усилил регресс web / mobile с нуля по критичным потокам</li>
+            <li>Внедрил классическую автоматизацию ключевых сценариев и ускорил цикл до релиза</li>
+            <li>Переписал подход к тест-планам, метрикам и онбордингу новых QA</li>
+            <li>Внедрил AI-агентов в подготовку кейсов и сопровождение автоматизации</li>
+            <li>Повысил стабильность релизов и снизил долю ручного прогона</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Gameram</h3>
+            <span>Lead QA · 1 год 6 мес</span>
+          </div>
+          <ul>
+            <li>Построил QA-отдел и процессы с нуля</li>
+            <li>Внедрил классическую автоматизацию API и переписал каркас под быстрый регресс</li>
+            <li>Сократил регресс backend с 5 дней до 3 часов, mobile — с 4 дней до 1 дня</li>
+            <li>Внедрил AI-агентов и AI-автоматизацию для кейсов, ревью и генерации проверок</li>
+            <li>Повысил скорость релизов (web, mobile, API, websocket)</li>
+          </ul>
+        </article>
+
+        <article class="achieve reveal-child">
+          <div class="achieve-head">
+            <h3>Zebrains</h3>
+            <span>QA Automation Engineer · 1 год 1 мес</span>
+          </div>
+          <ul>
+            <li>Собрал автоматизационный контур с нуля на web-продуктах</li>
+            <li>Внедрил классическую UI-автоматизацию (Python, Pytest, Selenium)</li>
+            <li>Переписал подход к регрессу и стабильности прогонов</li>
+            <li>Внедрил AI-агентов для ускорения кейсов и сопровождения автотестов</li>
+            <li>Повысил качество продуктов (генератор лендингов Avito, маркетплейс «Очкарик»)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="offer" class="block reveal">
+      <h2>Что входит в QA System</h2>
+      <ul class="list">
+        <li class="reveal-child">Каркас Python · Pytest · Playwright</li>
+        <li class="reveal-child">CI, Allure, quality-gate ревьюер MR</li>
+        <li class="reveal-child">Оркестратор ролей для работы с AI</li>
+        <li class="reveal-child">Discovery стенда и API</li>
+        <li class="reveal-child">Кейсы, чек-листы, ревью документации</li>
+        <li class="reveal-child">Lead-процесс для вашей команды</li>
+      </ul>
+
+      <aside class="orch-banner reveal-child">
+        <p class="budget-label">Оркестратор</p>
+        <h3>Собран из реального опыта людей в тестировании</h3>
+        <p>
+          Роли, гейты, стандарты слоёв, ревью и анти-flake — не «абстрактные промпты», а практика Lead/Senior/автоматизаторов:
+          дизайн теста, assertions, CI, обучение джунов, покрытие и честный quality-gate.
+          Этот опыт встроен в процесс работы с AI на вашем проекте.
+        </p>
+      </aside>
+    </section>
+
+    <section id="pricing" class="block reveal">
+      <h2>Тарифы</h2>
+      <p class="proof-intro">Нажмите на карточку — откроется полный состав тарифа.</p>
+      <div class="prices">
+        <button type="button" class="price-card reveal-child" data-plan="automation" aria-haspopup="dialog">
+          <h3>Automation</h3>
+          <p class="price">320 000 ₽<span>/мес</span></p>
+          <p>Каркас, CI, автотесты</p>
+          <span class="card-hint">Открыть состав →</span>
+        </button>
+        <button type="button" class="price-card featured reveal-child" data-plan="system" aria-haspopup="dialog">
+          <h3>QA System</h3>
+          <p class="price">400 000 ₽<span>/мес</span></p>
+          <p>Полный контур сопровождения</p>
+          <span class="card-hint">Открыть состав →</span>
+        </button>
+        <button type="button" class="price-card reveal-child" data-plan="build" aria-haspopup="dialog">
+          <h3>Build</h3>
+          <p class="price">450 000 ₽<span>/мес</span></p>
+          <p>Стройка 1–3 месяца</p>
+          <span class="card-hint">Открыть состав →</span>
+        </button>
+      </div>
+      <p class="note">Старт: Audit 200 000 ₽ разово.</p>
+    </section>
+
+    <section class="block reveal">
+      <h2>Кто ведёт</h2>
+      <p>Алёшин Александр — QA Lead / QA Automation Lead, 12+ лет (PIX, Клирфлоу, МТС Digital, Честный ЗНАК, Круиз.Онлайн, 2ГИС, Первый Бит и др.).</p>
+      <p class="contact-line">
+        Telegram:
+        <a class="tg-link" href="https://t.me/moganis" target="_blank" rel="noopener">@moganis</a>
+      </p>
+    </section>
+
+    <section id="faq" class="block reveal">
+      <h2>Частые вопросы</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal-child">
+          <summary>Чем это лучше найма штатного QA Lead?</summary>
+          <p>Готовая система сразу: стратегия, фреймворк, CI, покрытие и AI-оркестратор с боевым опытом — без месяцев поиска, онбординга и раздувания ФОТ.</p>
+        </details>
+        <details class="faq-item reveal-child">
+          <summary>С чего начать сотрудничество?</summary>
+          <p>Со старта Audit за 200 000 ₽: оценка зрелости QA, узкие места регресса и roadmap. Дальше — Build или System.</p>
+        </details>
+        <details class="faq-item reveal-child">
+          <summary>Какой стек и формат работы?</summary>
+          <p>Python, Pytest, Playwright, Allure, CI quality-gate и AI-оркестратор. Формат — remote по России, связь в Telegram.</p>
+        </details>
+        <details class="faq-item reveal-child">
+          <summary>Как связаться?</summary>
+          <p>Telegram <a href="https://t.me/moganis" target="_blank" rel="noopener">@moganis</a>, телефон <a href="tel:+79535982808">+7 953 598 28 08</a>, почта <a href="mailto:krsk.1994@mail.ru">krsk.1994@mail.ru</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block cta-end reveal">
+      <h2>Следующий шаг</h2>
+      <p>Короткий созвон → Audit → решение по Build.</p>
+      <a class="btn btn-pulse" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram">Написать @moganis</a>
+    </section>
+  </main>
+
+  <footer class="reveal">
+    <p>QA AI Process · Самозанятый / ИП · Россия, remote</p>
+    <p>
+      <a href="https://t.me/moganis" target="_blank" rel="noopener">Telegram @moganis</a>
+      ·
+      <a href="tel:+79535982808">+7 953 598 28 08</a>
+      ·
+      <a href="mailto:krsk.1994@mail.ru">krsk.1994@mail.ru</a>
+    </p>
+  </footer>
+
+  <div class="modal" id="plan-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">×</button>
+      <p class="budget-label" id="modal-price"></p>
+      <h3 id="modal-title"></h3>
+      <p id="modal-lead"></p>
+      <ul id="modal-list"></ul>
+      <a class="btn" href="https://t.me/moganis" target="_blank" rel="noopener">Обсудить тариф в Telegram</a>
+    </div>
+  </div>
+
+  <script src="seo-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
