@@ -79,14 +79,15 @@ function getUsdRubRate() {
 }
 
 /**
- * Переводит сумму в рублях в доллары и округляет вверх до целого доллара.
+ * Переводит сумму в рублях в доллары и округляет вверх до сотен долларов.
  */
 function rubToUsdCeil(rub) {
   const amount = Number(rub);
   if (!amount || amount < 0) {
     return 0;
   }
-  return Math.ceil(amount / getUsdRubRate());
+  const exact = amount / getUsdRubRate();
+  return Math.ceil(exact / 100) * 100;
 }
 
 /**
