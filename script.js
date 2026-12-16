@@ -225,25 +225,23 @@ function initYandexMetrika() {
     return;
   }
 
-  windowYm =
+  window.ym =
     window.ym ||
     function () {
       (window.ym.a = window.ym.a || []).push(arguments);
     };
-  window.ym = ym;
-  ym.l = Date.now();
+  window.ym.l = Date.now();
 
   const script = document.createElement("script");
   script.async = true;
   script.src = "https://mc.yandex.ru/metrika/tag.js";
   document.head.appendChild(script);
 
-  ym(Number(id), "init", {
+  window.ym(Number(id), "init", {
     clickmap: true,
     trackLinks: true,
     accurateTrackBounce: true,
     webvisor: true,
-    ecommerce: "dataLayer",
   });
 
   const noscript = document.createElement("noscript");
@@ -459,15 +457,19 @@ function initLocaleSwitchers() {
  * Точка входа: навешивает все эффекты страницы после загрузки DOM.
  */
 function bootWebsiteEffects() {
-  initLocaleSwitchers();
-  applyWebmasterVerification();
-  initYandexMetrika();
-  initGoogleAnalytics();
-  initCtaTracking();
   initScrollReveal();
+  initLocaleSwitchers();
   initStickyHeader();
   initGlowParallax();
   initPlanModals();
+  initCtaTracking();
+  try {
+    applyWebmasterVerification();
+    initYandexMetrika();
+    initGoogleAnalytics();
+  } catch (error) {
+    return;
+  }
 }
 
 document.addEventListener("DOMContentLoaded", bootWebsiteEffects);
