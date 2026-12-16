@@ -10,7 +10,7 @@ window.SITE_SEO = {
   /** Второй счётчик из присланного кода установки */
   yandexMetrikaExtraIds: ["115131597"],
   /** ID Google Analytics 4, вида G-XXXXXXXX */
-  googleAnalyticsId: "",
+  googleAnalyticsId: "G-5DRWKEKJS3",
   /** Код подтверждения Яндекс.Вебмастера */
   yandexVerification: "",
   /** Код подтверждения Google Search Console */
