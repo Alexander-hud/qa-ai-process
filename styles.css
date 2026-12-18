@@ -281,6 +281,16 @@ nav a:not(.btn):hover::after { width: 100%; }
   font-size: 0.92rem;
   color: var(--muted);
 }
+/* Фраза вместо короткой цифры: крупный белый текст на всю карточку. */
+.highlight p.highlight-lead {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
 
 .achievements {
   display: grid;
