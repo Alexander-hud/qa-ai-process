@@ -68,7 +68,7 @@ function initGlowParallax() {
   );
 }
 
-/** Открытый тариф, чтобы перерисовать модалку при смене языка. */
+/** Открытая услуга, чтобы перерисовать модалку при смене языка. */
 let openedPlanId = "";
 
 /**
@@ -109,24 +109,26 @@ function applyMoneyTokens(text) {
 }
 
 /**
- * Возвращает описание тарифов для модального окна на текущем языке.
+ * Возвращает описание услуг для модального окна на текущем языке.
+ * У разовой услуги свой суффикс цены, у месячных — «/ мес».
  */
 function getPlanCatalog() {
   const lang = getSiteLang();
   const plans = (window.SITE_PLANS && window.SITE_PLANS[lang]) || window.SITE_PLANS.ru || {};
-  const period = lang === "en" ? " / month" : " / мес";
+  const defaultSuffix = lang === "en" ? " / month" : " / мес";
   const catalog = {};
   Object.keys(plans).forEach((id) => {
     const plan = plans[id];
+    const suffix = Object.prototype.hasOwnProperty.call(plan, "priceSuffix") ? plan.priceSuffix : defaultSuffix;
     catalog[id] = Object.assign({}, plan, {
-      price: formatMoney(plan.rub) + period,
+      price: formatMoney(plan.rub) + suffix,
     });
   });
   return catalog;
 }
 
 /**
- * Открывает модальное окно с полным составом выбранного тарифа.
+ * Открывает модальное окно с полным составом выбранной услуги.
  */
 function openPlanModal(planId) {
   const catalog = getPlanCatalog();
@@ -154,7 +156,7 @@ function openPlanModal(planId) {
 }
 
 /**
- * Закрывает модальное окно тарифа.
+ * Закрывает модальное окно услуги.
  */
 function closePlanModal() {
   const modal = document.getElementById("plan-modal");
@@ -167,7 +169,7 @@ function closePlanModal() {
 }
 
 /**
- * Вешает клики на карточки тарифов и закрытие модалки.
+ * Вешает клики на карточки услуг и закрытие модалки.
  */
 function initPlanModals() {
   document.querySelectorAll("[data-plan]").forEach((card) => {
