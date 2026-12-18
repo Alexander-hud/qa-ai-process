@@ -289,7 +289,8 @@ nav a:not(.btn):hover::after { width: 100%; }
   font-size: clamp(1.35rem, 2.4vw, 1.7rem);
   line-height: 1.25;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--accent2);
+  text-shadow: 0 0 40px rgba(47, 191, 123, 0.25);
 }
 
 .achievements {
