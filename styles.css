@@ -7,8 +7,8 @@
   --accent2: #b8f5d2;
   --line: rgba(237, 245, 239, 0.12);
   --card: rgba(18, 32, 26, 0.72);
-  --display: "Outfit", "Manrope", "Segoe UI", sans-serif;
-  --sans: "Manrope", "Segoe UI", sans-serif;
+  --display: "Outfit", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Manrope", "Segoe UI", sans-serif;
+  --sans: "Manrope", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -21,6 +21,7 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 
 .bg-glow {
@@ -521,6 +522,114 @@ nav a:not(.btn):hover::after { width: 100%; }
   border-bottom-color: #fff;
 }
 
+.thanks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.thanks-card {
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1.15rem;
+  background: var(--card);
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.thanks-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1.2rem;
+}
+.thanks-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #fff;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.thanks-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.thanks-card-wait {
+  justify-content: center;
+  text-align: center;
+}
+.thanks-card-wait p {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  color: var(--accent2);
+}
+
+.thanks-lightbox[hidden] { display: none; }
+.thanks-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+.thanks-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 10, 8, 0.82);
+}
+.thanks-lightbox-panel {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1.1rem 1.1rem 1.2rem;
+}
+.thanks-lightbox-panel .budget-label {
+  color: #1a7a4f;
+  padding-right: 2rem;
+}
+.thanks-lightbox-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.thanks-lightbox-close {
+  position: fixed;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #123;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(18, 34, 28, 0.16);
+}
+
+/* На узком экране письмо шире окна: его читают прокруткой, а не уменьшенной копией. */
+@media (max-width: 800px) {
+  .thanks-lightbox-panel img {
+    width: 820px;
+    max-width: none;
+  }
+}
+
 .cta-end { padding-bottom: 12vh; }
 
 /* FAQ для SEO-сниппетов и быстрых ответов */
@@ -670,7 +779,8 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 800px) {
   .prices,
   .budget-grid,
-  .proof-highlights { grid-template-columns: 1fr; }
+  .proof-highlights,
+  .thanks-grid { grid-template-columns: 1fr; }
   nav a:not(.btn) { display: none; }
   .top-tools { width: 100%; justify-content: space-between; }
   .brand-hero { font-size: clamp(2.4rem, 12vw, 3.4rem); }

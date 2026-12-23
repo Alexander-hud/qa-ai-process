@@ -91,12 +91,41 @@ function rubToUsdCeil(rub) {
 }
 
 /**
- * Форматирует цену: рубли на русском, доллары на английском.
+ * Официальный курс ЦБ РФ на 24.12.2026: сколько рублей стоит 1 юань.
+ */
+function getCnyRubRate() {
+  return 12.2625;
+}
+
+/**
+ * Переводит сумму в рублях в юани и округляет вверх до сотен юаней.
+ */
+function rubToCnyCeil(rub) {
+  const amount = Number(rub);
+  if (!amount || amount < 0) {
+    return 0;
+  }
+  const exact = amount / getCnyRubRate();
+  return Math.ceil(exact / 100) * 100;
+}
+
+/**
+ * Ставит пробел как разделитель тысяч, без дробной части.
+ */
+function formatGroupedInt(amount) {
+  return String(Math.round(Number(amount) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+/**
+ * Форматирует цену: рубли на русском, доллары на английском, юани на китайском.
  */
 function formatMoney(rub) {
   const amount = Number(rub);
   if (getSiteLang() === "en") {
     return "$" + rubToUsdCeil(amount).toLocaleString("en-US");
+  }
+  if (getSiteLang() === "zh") {
+    return formatGroupedInt(rubToCnyCeil(amount)) + " ¥";
   }
   return amount.toLocaleString("ru-RU") + " ₽";
 }
@@ -115,7 +144,7 @@ function applyMoneyTokens(text) {
 function getPlanCatalog() {
   const lang = getSiteLang();
   const plans = (window.SITE_PLANS && window.SITE_PLANS[lang]) || window.SITE_PLANS.ru || {};
-  const defaultSuffix = lang === "en" ? " / month" : " / мес";
+  const defaultSuffix = lang === "en" ? " / month" : lang === "zh" ? " / 月" : " / мес";
   const catalog = {};
   Object.keys(plans).forEach((id) => {
     const plan = plans[id];
@@ -354,10 +383,61 @@ function initCtaTracking() {
 }
 
 /**
- * Возвращает выбранный язык: ru или en.
+ * Приводит код языка к ru, en или zh.
+ */
+function normalizeLang(value) {
+  if (value === "en" || value === "zh") {
+    return value;
+  }
+  return "ru";
+}
+
+/**
+ * Возвращает выбранный язык: ru, en или zh.
  */
 function getSiteLang() {
-  return window.__siteLang === "en" ? "en" : "ru";
+  return normalizeLang(window.__siteLang);
+}
+
+/**
+ * Возвращает код языка для html и hreflang.
+ */
+function getHtmlLang() {
+  const lang = getSiteLang();
+  if (lang === "zh") {
+    return "zh-CN";
+  }
+  return lang;
+}
+
+/**
+ * Возвращает публичный адрес языковой версии.
+ */
+function getLangPageUrl(lang) {
+  const siteUrl = String(getSeoConfig().siteUrl || "https://lead-qa.ru").replace(/\/$/, "");
+  const code = normalizeLang(lang);
+  if (code === "en") {
+    return siteUrl + "/?lang=en";
+  }
+  if (code === "zh") {
+    return siteUrl + "/?lang=zh";
+  }
+  return siteUrl + "/";
+}
+
+/**
+ * Возвращает адрес HTML, который робот может открыть без JavaScript.
+ */
+function getLangHtmlUrl(lang) {
+  const siteUrl = String(getSeoConfig().siteUrl || "https://lead-qa.ru").replace(/\/$/, "");
+  const code = normalizeLang(lang);
+  if (code === "en") {
+    return siteUrl + "/en/";
+  }
+  if (code === "zh") {
+    return siteUrl + "/zh/";
+  }
+  return siteUrl + "/";
 }
 
 /**
@@ -393,8 +473,18 @@ function translate(key) {
  */
 function readLocaleFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  const lang = params.get("lang") || localStorage.getItem("site-lang") || "ru";
-  window.__siteLang = lang === "en" ? "en" : "ru";
+  const path = String(window.location.pathname || "").replace(/\\/g, "/");
+  let lang = params.get("lang");
+  if (!lang && /\/en(\/|$)/.test(path)) {
+    lang = "en";
+  }
+  if (!lang && /\/zh(\/|$)/.test(path)) {
+    lang = "zh";
+  }
+  if (!lang) {
+    lang = localStorage.getItem("site-lang") || "ru";
+  }
+  window.__siteLang = normalizeLang(lang);
   window.__siteMarket = "rf";
 }
 
@@ -403,26 +493,227 @@ function readLocaleFromUrl() {
  */
 function writeLocaleToUrl() {
   const url = new URL(window.location.href);
-  url.searchParams.set("lang", getSiteLang());
+  if (getSiteLang() === "ru") {
+    url.searchParams.delete("lang");
+  } else {
+    url.searchParams.set("lang", getSiteLang());
+  }
   url.searchParams.delete("market");
   window.history.replaceState({}, "", url);
   localStorage.setItem("site-lang", getSiteLang());
 }
 
 /**
- * Подставляет тексты страницы под текущий язык и рынок.
+ * Пишет content в meta-тег, если элемент есть на странице.
  */
-function applyPageCopy() {
-  document.documentElement.lang = getSiteLang() === "en" ? "en" : "ru";
+function setMetaContent(selector, value) {
+  const node = document.querySelector(selector);
+  if (node && value) {
+    node.setAttribute("content", value);
+  }
+}
+
+/**
+ * Убирает HTML из строки, чтобы JSON-LD оставался обычным текстом.
+ */
+function stripHtml(value) {
+  return String(value || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Добавляет якорь секции к адресу языковой версии.
+ */
+function withPageHash(pageUrl, hash) {
+  const url = new URL(pageUrl);
+  url.hash = hash;
+  return url.toString();
+}
+
+/**
+ * Собирает JSON-LD текущей языковой версии: сайт, услуга, FAQ и крошки.
+ */
+function buildJsonLd() {
+  const lang = getSiteLang();
+  const pageUrl = getLangPageUrl(lang);
+  const htmlLang = getHtmlLang();
+  const currency = lang === "zh" ? "CNY" : "RUB";
+  const auditPrice = lang === "zh" ? rubToCnyCeil(200000) : 200000;
+  const implPrice = lang === "zh" ? rubToCnyCeil(450000) : 450000;
+  const supportPrice = lang === "zh" ? rubToCnyCeil(400000) : 400000;
+  const faqAnswer = (key) => stripHtml(applyMoneyTokens(translate(key)));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lead-qa.ru/#website",
+        url: pageUrl,
+        name: "QA AI Process",
+        description: translate("jsonld.websiteDescription"),
+        inLanguage: htmlLang,
+        publisher: { "@id": "https://lead-qa.ru/#org" },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://lead-qa.ru/#org",
+        name: "QA AI Process",
+        url: "https://lead-qa.ru/",
+        logo: "https://lead-qa.ru/favicon.svg",
+        email: "krsk.1994@mail.ru",
+        telephone: "+79535982808",
+        taxID: "246105509439",
+        sameAs: ["https://t.me/moganis"],
+        areaServed: "RU",
+        founder: { "@id": "https://lead-qa.ru/#person" },
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lead-qa.ru/#person",
+        name: translate("jsonld.personName"),
+        jobTitle: translate("jsonld.jobTitle"),
+        url: "https://lead-qa.ru/",
+        email: "krsk.1994@mail.ru",
+        telephone: "+79535982808",
+        sameAs: ["https://t.me/moganis"],
+        knowsAbout: [
+          "QA Lead",
+          "test automation",
+          "Python",
+          "Playwright",
+          "AI agents for QA",
+          "CI/CD quality gates",
+        ],
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://lead-qa.ru/#service",
+        name: "QA AI Process",
+        url: pageUrl,
+        image: "https://lead-qa.ru/og-image.svg",
+        description: translate("jsonld.serviceDescription"),
+        provider: { "@id": "https://lead-qa.ru/#person" },
+        areaServed: {
+          "@type": "Country",
+          name: translate("jsonld.area"),
+        },
+        serviceType: ["QA outsourcing", "Test automation", "QA process consulting", "AI-assisted QA"],
+        offers: [
+          {
+            "@type": "Offer",
+            name: translate("jsonld.offer.audit"),
+            price: String(auditPrice),
+            priceCurrency: currency,
+            description: translate("jsonld.offer.auditDesc"),
+          },
+          {
+            "@type": "Offer",
+            name: translate("jsonld.offer.impl"),
+            price: String(implPrice),
+            priceCurrency: currency,
+            unitText: "MONTH",
+            description: translate("jsonld.offer.implDesc"),
+          },
+          {
+            "@type": "Offer",
+            name: translate("jsonld.offer.support"),
+            price: String(supportPrice),
+            priceCurrency: currency,
+            unitText: "MONTH",
+            description: translate("jsonld.offer.supportDesc"),
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lead-qa.ru/#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: translate("faq.1.q"),
+            acceptedAnswer: { "@type": "Answer", text: faqAnswer("faq.1.a") },
+          },
+          {
+            "@type": "Question",
+            name: translate("faq.2.q"),
+            acceptedAnswer: { "@type": "Answer", text: faqAnswer("faq.2.a") },
+          },
+          {
+            "@type": "Question",
+            name: translate("faq.3.q"),
+            acceptedAnswer: { "@type": "Answer", text: faqAnswer("faq.3.a") },
+          },
+          {
+            "@type": "Question",
+            name: translate("faq.4.q"),
+            acceptedAnswer: { "@type": "Answer", text: faqAnswer("faq.4.a") },
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: translate("jsonld.crumb.home"), item: pageUrl },
+          { "@type": "ListItem", position: 2, name: translate("jsonld.crumb.budget"), item: withPageHash(pageUrl, "budget") },
+          { "@type": "ListItem", position: 3, name: translate("jsonld.crumb.pricing"), item: withPageHash(pageUrl, "pricing") },
+          { "@type": "ListItem", position: 4, name: translate("jsonld.crumb.proof"), item: withPageHash(pageUrl, "proof") },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Обновляет поисковые теги под текущий язык: title, keywords, OG, Twitter и JSON-LD.
+ */
+function applySeoTags() {
+  const lang = getSiteLang();
+  const pageUrl = getLangPageUrl(lang);
   const title = translate("meta.title");
   const description = translate("meta.description");
+  const keywords = translate("meta.keywords");
   if (title) {
     document.title = title;
   }
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc && description) {
-    desc.setAttribute("content", description);
+  setMetaContent('meta[name="description"]', description);
+  setMetaContent('meta[name="keywords"]', keywords);
+  setMetaContent('meta[name="language"]', lang === "zh" ? "Chinese" : lang === "en" ? "English" : "Russian");
+  setMetaContent('meta[property="og:title"]', translate("meta.ogTitle") || title);
+  setMetaContent('meta[property="og:description"]', translate("meta.ogDescription") || description);
+  setMetaContent('meta[property="og:image:alt"]', translate("meta.ogImageAlt"));
+  setMetaContent('meta[property="og:url"]', pageUrl);
+  setMetaContent('meta[property="og:locale"]', lang === "zh" ? "zh_CN" : lang === "en" ? "en_US" : "ru_RU");
+  setMetaContent('meta[name="twitter:title"]', translate("meta.twitterTitle") || title);
+  setMetaContent('meta[name="twitter:description"]', translate("meta.twitterDescription") || description);
+
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const path = String(window.location.pathname || "").replace(/\\/g, "/");
+    if (/\/en(\/|$)/.test(path) || /\/zh(\/|$)/.test(path)) {
+      canonical.setAttribute("href", getLangHtmlUrl(lang));
+    } else {
+      canonical.setAttribute("href", pageUrl);
+    }
   }
+
+  let jsonLd = document.querySelector('script[type="application/ld+json"]');
+  if (!jsonLd) {
+    jsonLd = document.createElement("script");
+    jsonLd.type = "application/ld+json";
+    document.head.appendChild(jsonLd);
+  }
+  jsonLd.textContent = JSON.stringify(buildJsonLd());
+}
+
+/**
+ * Подставляет тексты страницы под текущий язык и рынок.
+ */
+function applyPageCopy() {
+  document.documentElement.lang = getHtmlLang();
+  applySeoTags();
 
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const value = applyMoneyTokens(translate(node.getAttribute("data-i18n")));
@@ -470,6 +761,34 @@ function applyPageCopy() {
 }
 
 /**
+ * Переключает язык и уводит со статической папки /en/ или /zh/ на адрес из спеки.
+ */
+function switchSiteLang(nextLang) {
+  const lang = normalizeLang(nextLang);
+  window.__siteLang = lang;
+  localStorage.setItem("site-lang", lang);
+
+  const path = String(window.location.pathname || "").replace(/\\/g, "/");
+  const onLangFolder = /\/(en|zh)(\/index\.html)?\/?$/.test(path);
+  if (onLangFolder) {
+    const rootPath = path.replace(/\/(en|zh)(\/index\.html)?\/?$/, "/") || "/";
+    const url = new URL(window.location.href);
+    url.pathname = rootPath;
+    if (lang === "ru") {
+      url.searchParams.delete("lang");
+    } else {
+      url.searchParams.set("lang", lang);
+    }
+    url.searchParams.delete("market");
+    window.location.href = url.toString();
+    return;
+  }
+
+  writeLocaleToUrl();
+  applyPageCopy();
+}
+
+/**
  * Вешает переключатель языка в шапке.
  */
 function initLocaleSwitchers() {
@@ -478,10 +797,58 @@ function initLocaleSwitchers() {
 
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => {
-      window.__siteLang = button.getAttribute("data-lang") === "en" ? "en" : "ru";
-      writeLocaleToUrl();
-      applyPageCopy();
+      switchSiteLang(button.getAttribute("data-lang"));
     });
+  });
+}
+
+/**
+ * Открывает письмо PIX Robotics крупнее, чтобы его можно было прочитать.
+ */
+function openThanksLightbox() {
+  const box = document.getElementById("thanks-lightbox");
+  if (!box) {
+    return;
+  }
+  box.hidden = false;
+  document.body.classList.add("modal-open");
+  const close = box.querySelector(".thanks-lightbox-close");
+  if (close) {
+    close.focus();
+  }
+}
+
+/**
+ * Закрывает увеличенное письмо и возвращает фокус на кнопку открытия.
+ */
+function closeThanksLightbox() {
+  const box = document.getElementById("thanks-lightbox");
+  if (!box || box.hidden) {
+    return;
+  }
+  box.hidden = true;
+  document.body.classList.remove("modal-open");
+  const opener = document.querySelector("[data-open-thanks]");
+  if (opener) {
+    opener.focus();
+  }
+}
+
+/**
+ * Вешает открытие письма по клику и закрытие по кнопке, фону и Escape.
+ */
+function initThanksLightbox() {
+  document.querySelectorAll("[data-open-thanks]").forEach((button) => {
+    button.addEventListener("click", openThanksLightbox);
+  });
+  document.querySelectorAll("[data-close-thanks]").forEach((node) => {
+    node.addEventListener("click", closeThanksLightbox);
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+    closeThanksLightbox();
   });
 }
 
@@ -494,6 +861,7 @@ function bootWebsiteEffects() {
   initStickyHeader();
   initGlowParallax();
   initPlanModals();
+  initThanksLightbox();
   initCtaTracking();
   try {
     applyWebmasterVerification();

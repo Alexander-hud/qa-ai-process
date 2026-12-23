@@ -17,8 +17,8 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>QA AI Process — аутсорс QA Lead, автоматизация и AI для снижения бюджета на тестирование</title>
-  <meta name="description" content="QA AI Process: QA Lead ведёт автоматизацию вашего продукта. Оркестратор адаптируем под ваш продукт. Аудит, внедрение, поддержка. Россия, remote." />
+  <title>QA AI Process — аутсорс QA Lead, автоматизация тестирования и AI</title>
+  <meta name="description" content="QA AI Process: QA Lead ведёт автоматизацию вашего продукта. Оркестратор адаптируем под ваш продукт. Аудит QA, внедрение автотестов, поддержка. Россия, СНГ и Европа, remote." />
   <meta name="keywords" content="QA аутсорс, QA Lead, автоматизация тестирования, Python Playwright, AI тестирование, аудит QA, внедрение автотестов, поддержка автоматизации, автотесты CI, регресс автоматизация" />
   <meta name="author" content="Алёшин Александр" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -31,6 +31,8 @@
   <meta name="language" content="Russian" />
   <link rel="canonical" href="https://lead-qa.ru/" />
   <link rel="alternate" hreflang="ru" href="https://lead-qa.ru/" />
+  <link rel="alternate" hreflang="en" href="https://lead-qa.ru/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://lead-qa.ru/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://lead-qa.ru/" />
 
   <!-- Подтверждение вебмастеров: значения подставляются из seo-config.js -->
@@ -42,8 +44,10 @@
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="QA AI Process" />
   <meta property="og:url" content="https://lead-qa.ru/" />
-  <meta property="og:title" content="QA AI Process — автоматизация тестирования" />
+  <meta property="og:title" content="QA AI Process — автоматизация тестирования и QA аутсорс" />
   <meta property="og:description" content="QA Lead ведёт автоматизацию вашего продукта. Оркестратор адаптируем под ваш продукт. Аудит, внедрение и поддержка." />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:image" content="https://lead-qa.ru/og-image.svg" />
   <meta property="og:image:alt" content="QA AI Process — система качества для продукта" />
 
@@ -62,8 +66,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 
   <script type="application/ld+json">
   {
@@ -240,6 +244,7 @@
           <div class="switch" role="group" aria-label="Language">
             <button type="button" data-lang="ru">RU</button>
             <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh">中文</button>
           </div>
         </div>
         <nav>
@@ -247,6 +252,7 @@
           <a href="#offer" data-i18n="nav.offer">Оффер</a>
           <a href="#pricing" data-i18n="nav.pricing">Услуги</a>
           <a href="#proof" data-i18n="nav.proof">Результат</a>
+          <a href="#thanks" data-i18n="nav.thanks">Благодарности</a>
           <a href="#faq" data-i18n="nav.faq">FAQ</a>
           <a class="btn btn-sm" href="https://t.me/moganis" target="_blank" rel="noopener" data-goal="cta_telegram_nav">@moganis</a>
         </nav>
@@ -459,6 +465,24 @@
       </div>
     </section>
 
+    <section id="thanks" class="block reveal">
+      <h2 data-i18n="thanks.title">Благодарности</h2>
+      <div class="thanks-grid">
+        <article class="thanks-card reveal-child">
+          <h3 data-i18n="thanks.pix">PIX Robotics</h3>
+          <button type="button" class="thanks-shot" data-open-thanks aria-haspopup="dialog" data-i18n-attr="aria-label:thanks.open">
+            <img src="thanks-pix-robotics.png" alt="Благодарственное письмо PIX Robotics" data-i18n-attr="alt:thanks.alt" />
+          </button>
+        </article>
+        <article class="thanks-card thanks-card-wait reveal-child">
+          <p data-i18n="thanks.wait">Ждём нашего будущего сотрудничества.</p>
+        </article>
+        <article class="thanks-card thanks-card-wait reveal-child">
+          <p data-i18n="thanks.wait">Ждём нашего будущего сотрудничества.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="offer" class="block reveal">
       <h2 data-i18n="offer.title">Как устроена работа</h2>
       <ul class="list">
@@ -555,6 +579,15 @@
     </p>
   </footer>
 
+  <div class="thanks-lightbox" id="thanks-lightbox" hidden>
+    <div class="thanks-lightbox-backdrop" data-close-thanks></div>
+    <div class="thanks-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="thanks-lightbox-title">
+      <button type="button" class="thanks-lightbox-close" data-close-thanks data-i18n-attr="aria-label:thanks.close" aria-label="Закрыть">×</button>
+      <p class="budget-label" id="thanks-lightbox-title" data-i18n="thanks.pix">PIX Robotics</p>
+      <img src="thanks-pix-robotics.png" alt="Благодарственное письмо PIX Robotics" data-i18n-attr="alt:thanks.alt" />
+    </div>
+  </div>
+
   <div class="modal" id="plan-modal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -568,7 +601,7 @@
   </div>
 
   <script src="seo-config.js?v=6"></script>
-  <script src="i18n.js?v=9"></script>
-  <script src="script.js?v=5"></script>
+  <script src="i18n.js?v=11"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
